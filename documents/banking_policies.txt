@@ -1,0 +1,116 @@
+Category: Banking Policies
+Product Name: KYC policy
+Keywords: KYC policy, know your customer, identity verification, compliance
+Intent Tags: KYC compliance, document verification, account opening
+FAQ Type: policy
+Banking Service Type: Regulatory
+
+Policy overview:
+- KYC is mandatory for all accounts and financial services.
+- Bank collects identity, address, and customer profile information.
+- KYC is updated periodically based on RBI and AML guidelines.
+
+Required documents:
+- Identity proof: Aadhaar, PAN, passport, voter ID, driving license.
+- Address proof: Aadhaar, utility bill, rent agreement, passport.
+- PAN or Form 60/61 for tax compliance.
+
+Update process:
+- Submit documents online or at branch.
+- Bank verifies and updates records within 2-3 days.
+- Failure to update KYC may restrict account access.
+
+Category: Banking Policies
+Product Name: Privacy policy
+Keywords: privacy policy, data protection, customer privacy, information security
+Intent Tags: data security, privacy, consent, customer data
+FAQ Type: policy
+Banking Service Type: Regulatory
+
+Policy overview:
+- Customer data is collected for account servicing and compliance.
+- Personal information is protected with encryption and access controls.
+- Data is shared only with regulators, authorized service providers, and with customer consent.
+
+Customer rights:
+- Right to know how data is used.
+- Right to request correction or update.
+- Right to withdraw consent where applicable.
+
+Category: Banking Policies
+Product Name: Security policy
+Keywords: security policy, transaction security, fraud prevention, login protection
+Intent Tags: security guidance, fraud prevention, digital safety
+FAQ Type: policy
+Banking Service Type: Regulatory
+
+Policy overview:
+- Multi-factor authentication is mandatory for digital banking.
+- Use of secure OTP, chips, and tokenization for payments.
+- Bank monitors transactions for unusual activity and alerts customers.
+
+Customer responsibilities:
+- Keep passwords, PINs, CVV, and OTP confidential.
+- Report suspicious activity promptly.
+- Update contact information for timely alerts.
+
+Category: Banking Policies
+Product Name: RBI guidelines
+Keywords: RBI guidelines, banking regulator, transaction limits, interest policy
+Intent Tags: regulatory compliance, interest rules, banking norms
+FAQ Type: policy
+Banking Service Type: Regulatory
+
+Guidelines overview:
+- Bank follows RBI instructions for KYC, AML, and customer grievance redressal.
+- Transaction limits and rate disclosures are published transparently.
+- Credit information sharing follows RBI and credit bureau rules.
+
+Category: Banking Policies
+Product Name: Interest policy
+Keywords: interest policy, savings rate, FD rate, loan rate, rate changes
+Intent Tags: rate information, interest disclosure, deposit return
+FAQ Type: policy
+Banking Service Type: Regulatory
+
+Policy overview:
+- Interest rates are declared by the bank and may change subject to regulatory approvals.
+- Rates are published on the bank website and branch notices.
+- Rate changes are notified in advance where required.
+
+Category: Banking Policies
+Product Name: Loan terms and conditions
+Keywords: loan terms, foreclosure rules, prepayment penalty, loan agreement
+Intent Tags: loan policy, borrower rights, prepayment
+FAQ Type: policy
+Banking Service Type: Regulatory
+
+Key terms:
+- EMI amount, tenure, interest rate, processing fee, prepayment penalty.
+- Borrower must maintain insurance and submit income proof.
+- Bank may require co-applicant or collateral for secured loans.
+
+Category: Banking Policies
+Product Name: FD premature withdrawal rules
+Keywords: premature withdrawal, fixed deposit rules, FD penalty, early redemption
+Intent Tags: FD policy, withdrawal, penalty
+FAQ Type: policy
+Banking Service Type: Investment Policy
+
+Rules:
+- Premature withdrawal after 7-15 days of deposit.
+- Penalty of 1%-2% on interest earned.
+- Interest rate may be recalculated at the rate applicable for the completed period.
+
+Category: Banking Policies
+Product Name: Credit card billing rules
+Keywords: credit card billing, statement cycle, due date, payment grace period
+Intent Tags: card billing, statement, due date, payment
+FAQ Type: policy
+Banking Service Type: Regulatory
+
+Rules:
+- Statement generated monthly with payment due date.
+- Minimum amount due typically 5% of outstanding or as defined.
+- Late payment charges apply if payment is not received by due date.
+- Interest is charged on overdue amounts and cash advances.

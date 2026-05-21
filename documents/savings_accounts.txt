@@ -1,0 +1,558 @@
+================================================================================
+SAVINGS ACCOUNTS - COMPREHENSIVE KNOWLEDGE BASE
+================================================================================
+[METADATA: category=savings_accounts, product=savings_account, keywords=savings,balance,interest,deposit,withdrawal]
+
+---
+SECTION 1: STANDARD SAVINGS ACCOUNT
+[keywords: savings, account, interest, minimum balance, eligibility]
+
+What is a Savings Account?
+A Savings Account is a basic deposit account designed for individuals to save money and earn interest on their balance. It's the most common bank account type, perfect for regular customers who want to keep their money safe while earning returns.
+
+Eligibility Criteria:
+- Must be Indian resident (citizen or NRI)
+- Minimum age: 18 years
+- Valid identity and address proof required
+- Can be opened in your own name
+- Joint accounts available for two persons
+
+Minimum Balance Requirements:
+- Minimum opening balance: Rs. 0 (Zero balance accounts available)
+- Minimum average balance (MAB): Rs. 10,000 per month
+- If balance falls below Rs. 10,000: Monthly penalty of Rs. 500 applies
+- Some branches offer zero-balance for students and senior citizens
+
+Features:
+- Passbook or digital statement available
+- Free ATM withdrawals (up to 10 per month at other bank ATMs)
+- Mobile banking and internet banking access
+- Debit card provided
+- Cheque book facility (Rs. 100 per book)
+- Standing instruction facility for recurring payments
+- Account aggregator service
+
+Interest Rates (As of 2024):
+- Balance up to Rs. 1 lakh: 3.5% per annum
+- Balance Rs. 1 lakh to Rs. 5 lakh: 4.0% per annum
+- Balance above Rs. 5 lakh: 4.5% per annum
+- Interest credited quarterly (March 31, June 30, September 30, December 31)
+- Interest calculated on daily balance
+
+How Interest is Calculated:
+- Daily Balance Method: Interest calculated on the lowest balance between 10th and last day of each month
+- Credited quarterly into your account
+- Formula: (Balance × Rate × Number of Days) / 365
+
+Required Documents for Opening:
+1. Identity Proof: Aadhaar, PAN, Passport, Voter ID, Driving License
+2. Address Proof: Utility bill, Passport, Rental agreement, Driving License
+3. Income Proof: Salary slip or Income tax return
+4. Photograph: Recent colored passport-sized photo
+5. Form 61 (KYC form) - filled and signed
+
+Account Opening Process:
+Step 1: Visit nearest bank branch or apply online
+Step 2: Fill up application form with required details
+Step 3: Submit original documents and self-attested copies
+Step 4: Complete KYC verification
+Step 5: Receive account number and debit card within 7-10 days
+Step 6: Activate account through mobile/internet banking
+Step 7: Set password and start banking
+
+Charges and Fees:
+- Annual account maintenance: Nil (if minimum balance maintained)
+- Fall below minimum balance penalty: Rs. 500 per month
+- Cheque book: Rs. 100 per 25-leaf book
+- Duplicate passbook: Rs. 50
+- Duplicate debit card: Rs. 200 (replacement)
+- NEFT/RTGS charges: Free for both
+- SMS alerts: Rs. 30 per month (optional)
+- Account closure: No charge if opened for minimum 6 months
+
+---
+SECTION 2: SALARY ACCOUNT
+[keywords: salary, account, salaried, employee, direct credit]
+
+What is a Salary Account?
+A Salary Account is a specialized savings account designed specifically for salaried employees. Employers transfer monthly salary directly to this account. It comes with zero balance requirements and special benefits.
+
+Eligibility:
+- Must be a salaried employee (job letter required)
+- Must have valid employment proof from registered company
+- Minimum age: 21 years
+- Permanent resident of India
+
+Key Features:
+- Zero minimum balance requirement
+- No monthly maintenance charges
+- Free ATM withdrawals at home and NEFT/RTGS transfers
+- Free debit card and cheque book facility
+- Digital banking suite included
+- Insurance benefits (accidental death insurance up to Rs. 5 lakh)
+- Overdraft facility up to 3 months salary
+- Personal accident insurance coverage
+
+Interest Rates:
+- Same as standard savings account: 3.5% - 4.5% depending on balance
+- Interest calculated on daily balance
+- Quarterly crediting
+
+Special Benefits:
+- Salary protection scheme
+- Personal accident insurance
+- Medical insurance options
+- Investment options through salary accounts
+- Exclusive salary-linked credit facility
+- Waived forex conversion charges for international transfers
+
+Required Documents:
+- Employment letter from employer
+- Latest salary slip (last 3 months)
+- Identity and address proof
+- Photograph
+- PAN card
+
+Charges:
+- Account opening: Free
+- Maintenance: Free
+- Debit card: Free
+- Cheque book: Free (2 books per year)
+- NEFT/RTGS: Free
+- Standing instruction: Free
+
+---
+SECTION 3: STUDENT ACCOUNT
+[keywords: student, account, education, young, eligibility]
+
+What is a Student Account?
+A Student Account is designed for students to manage their money safely. It offers zero balance opening and student-friendly features without monthly charges.
+
+Eligibility:
+- Age 18-25 years with valid student ID
+- Currently pursuing full-time education
+- School/College identity card required
+- Admission letter may be required
+
+Features:
+- Zero balance opening and maintenance
+- Free debit card
+- Free internet and mobile banking
+- Free NEFT/RTGS transfers
+- Student insurance benefit
+- Quarterly interest on balance
+- Digital wallet linked to account
+
+Interest Rates:
+- 4.0% - 4.5% per annum
+- Calculated on daily balance
+- Quarterly crediting
+
+Documents Required:
+- Student identity card
+- Age proof (Aadhaar/Passport/Driving License)
+- Address proof
+- Photograph
+
+Charges:
+- Completely free account for all transactions
+- Free debit card
+- Free SMS alerts
+- Free statement download
+
+---
+SECTION 4: SENIOR CITIZEN ACCOUNT
+[keywords: senior, citizen, elderly, retired, pension]
+
+What is a Senior Citizen Account?
+Specially designed for citizens aged 60 years and above. Offers enhanced features and better interest rates along with simplified banking.
+
+Eligibility:
+- Age 60 years and above
+- Valid age proof required
+- Indian resident
+
+Features:
+- Zero minimum balance
+- Higher interest rates (0.5% additional over regular rate)
+- Free cheque book
+- Free locker facility (first year)
+- Pension credit facility
+- Simplified digital banking
+- Phone banking support
+- Priority service at branch
+
+Interest Rates:
+- 4.0% - 5.0% per annum (0.5% additional)
+- Daily balance method
+- Quarterly crediting
+
+Charges:
+- Account maintenance: Free
+- Cheque book: Free
+- Debit card: Free
+- First year locker rent: Free
+- NEFT/RTGS: Free
+
+---
+SECTION 5: MINOR ACCOUNT / CHILD ACCOUNT
+[keywords: minor, child, parent, guardian, age]
+
+What is a Minor Account?
+Account opened for minors below 18 years with parent/guardian as primary account holder. Helps children learn banking from early age.
+
+Eligibility:
+- Child age 0-18 years
+- Parent/guardian (mandatory co-account holder)
+- Minor must be Indian resident
+
+Features:
+- Guardian has full account control until age 18
+- Automatic conversion at age 18
+- Interest on savings
+- Limited transaction rights as per age
+- Guardian approval required for withdrawals
+- Safe deposit locker facility available
+- Insurance coverage
+
+Interest Rates:
+- 3.5% - 4.0% per annum
+- Calculated on daily balance
+- Quarterly crediting
+
+Documents Required:
+- Guardian's identity proof
+- Child's birth certificate or age proof
+- Address proof (of guardian and child)
+- School leaving certificate (if applicable)
+- Guardian's signature
+
+Charges:
+- Account opening: Free
+- Maintenance: Free
+- After age 18: Standard charges apply
+
+---
+SECTION 6: FIXED DEPOSITS
+[keywords: fixed, deposit, FD, interest, maturity, tenure]
+
+What is a Fixed Deposit?
+A Fixed Deposit (FD) is an investment where you deposit a lump sum for a fixed period and earn a predetermined interest rate. Perfect for risk-averse investors.
+
+Minimum Investment:
+- Minimum deposit: Rs. 1,000
+- Maximum: No limit
+- Can open multiple FDs
+
+Interest Rates (2024):
+Tenure: 7 days - 365 days
+- 6.0% per annum for deposits up to Rs. 1 crore
+- 6.25% per annum for senior citizens
+- Rates vary based on tenure and amount
+
+Tenure Options:
+- 7 days: 5.5%
+- 14 days: 5.75%
+- 30 days: 5.9%
+- 90 days: 6.0%
+- 180 days: 6.1%
+- 1 year: 6.25%
+- 2 years: 6.1%
+- 3 years: 6.0%
+- 5 years: 5.9%
+
+Interest Payment Options:
+- Cumulative (added to principal at maturity)
+- Monthly (credited every month)
+- Quarterly (credited every quarter)
+- Half-yearly (credited twice a year)
+- Annual (credited yearly)
+
+Maturity Benefit:
+- Principal + accrued interest paid on maturity date
+- Interest can be auto-renewed
+- Partial withdrawal allowed after 12 months
+
+Premature Withdrawal:
+- Allowed after 7 days (for deposits below 12 months)
+- Allowed after completion of first year
+- Penalty: 1% of interest for withdrawal before maturity
+- Formula: Interest earned - 1% penalty = Amount paid
+
+Auto-Renewal Options:
+- Can set to auto-renew at maturity
+- New tenure automatically starts
+- Can modify interest option
+
+Features:
+- Loan against FD up to 90% of deposit
+- Penalty-free withdrawal after 7 days
+- Can transfer FD to other accounts
+- Nomination facility available
+- Tax saving option (5-year FD under Section 80C)
+
+Tax Benefits:
+- 5-year Fixed Deposits qualify for Section 80C deduction
+- Deductible up to Rs. 1.5 lakh per financial year
+- No TDS on interest below Rs. 40,000 per annum (with PAN)
+- TDS at 10% on interest above Rs. 40,000
+
+Documents:
+- Deposit amount
+- Tenure selection
+- Identity proof (if not existing customer)
+- Cheque for deposit amount
+
+---
+SECTION 7: RECURRING DEPOSITS
+[keywords: recurring, deposit, RD, monthly, savings]
+
+What is a Recurring Deposit?
+A Recurring Deposit (RD) is a scheme where you deposit a fixed amount every month for a predetermined period. Ideal for building regular savings habit.
+
+Features:
+- Deposit fixed amount every month
+- Tenure: 3 months to 5 years
+- Overdraft facility on RD balance
+- Loans available against RD
+
+Interest Rates:
+- 5.5% - 6.5% per annum (based on tenure)
+- 3 months: 5.5%
+- 6 months: 5.75%
+- 1 year: 6.0%
+- 2 years: 6.1%
+- 3 years: 6.25%
+- 5 years: 6.1%
+
+Maturity Amount Calculation:
+Formula: Maturity Value = (Installment × n) + Interest
+Where n = number of months
+
+Example:
+- Monthly deposit: Rs. 5,000
+- Tenure: 12 months
+- Maturity Value ≈ Rs. 61,500 (including interest at 6%)
+
+Benefits:
+- Encourages regular savings
+- Guaranteed returns
+- Tax-saving option for 5-year RD
+- Flexible tenure
+- Nomination available
+- Penalty-free premature withdrawal after 6 months
+
+Charges:
+- Account opening: Free
+- Monthly deposit via standing instruction: Free
+- Premature withdrawal (before 6 months): 1% penalty
+- Premature withdrawal (after 6 months): No penalty
+
+---
+SECTION 8: NRI ACCOUNTS (Non-Resident Indian)
+[keywords: NRI, non-resident, resident, account, foreign, remittance]
+
+What is an NRI Account?
+Special account designed for Non-Resident Indians living abroad. Maintains connection with India while complying with RBI regulations.
+
+Eligibility:
+- Indian citizen currently residing outside India
+- Must maintain resident status for financial purposes
+- Valid passport required
+- PAN card mandatory
+
+Two Types of NRI Accounts:
+
+1. Non-Resident External (NRE) Account:
+- Deposits from abroad can be brought in
+- Money earned outside India
+- Fully repatriable (can take money abroad)
+- Interest earned is taxable
+- No restrictions on remittance
+
+2. Non-Resident Ordinary (NRO) Account:
+- For income earned in India (rental, pension)
+- Partially repatriable (limited repatriation)
+- Interest is taxable in India
+- Used for local liabilities
+
+Features:
+- Internet banking from anywhere
+- Mobile banking access
+- Remittance to India easy
+- Debit card facilities
+- International fund transfer options
+
+Interest Rates:
+- NRE Account: 4.0% - 4.5% (same as savings)
+- NRO Account: 3.5% - 4.0%
+- Interest paid quarterly
+
+Charges:
+- Account opening: Free
+- Maintenance: Free (if balance maintained)
+- SWIFT transfer: Rs. 500-1000
+- Debit card: Free
+
+Repatriation Limits:
+- NRE: Unlimited repatriation allowed
+- NRO: Restricted repatriation (consult bank)
+- Annual repatriation: Up to $1 million
+
+---
+SECTION 9: JOINT ACCOUNT
+[keywords: joint, account, multiple, owners, nomination]
+
+What is a Joint Account?
+An account opened in the names of two or more individuals. Each joint account holder has equal rights to operate the account.
+
+Eligibility:
+- Two or more individuals (max 4 usually)
+- Each must be 18 years or above
+- All must be Indian residents
+- Valid identity and address proofs required
+
+Types of Joint Accounts:
+
+1. Either or Survivor:
+- Any co-holder can operate independently
+- On death of one, account passes to survivor
+- Most common type
+- Easier for daily operations
+
+2. Joint or Survivor:
+- All co-holders must sign cheques
+- Withdrawal requires all signatures
+- Higher security
+- Better for trust/business arrangements
+
+3. Former or Survivor:
+- First named person is primary
+- Can withdraw singly
+- On death, account goes to survivor
+- Less common variation
+
+Benefits:
+- Shared financial responsibility
+- Access for multiple members
+- Emergency fund management
+- Business/partnership accounts
+- Family savings
+
+Features:
+- All names in one account
+- Combined balance for minimum balance calculation
+- Divided interest income between members
+- Separate nomination for each holder
+- Either or survivor clause
+
+Charges:
+- Same as regular savings account
+- Additional Rs. 100 per name (sometimes)
+- Single debit card issued (usually first name)
+
+Operation Rules:
+- Either can deposit
+- Either can withdraw (depending on type)
+- Bank cannot recognize private agreements
+- Cheque payable to "either or"
+- Both responsible for overdrafts
+
+---
+SECTION 10: DIGITAL/PAPERLESS ACCOUNT
+[keywords: digital, account, paperless, online, instant, quick]
+
+What is a Digital Account?
+A completely paperless account opened online without visiting branch. Perfect for tech-savvy customers wanting quick account opening.
+
+Features:
+- Zero branch visit required
+- Instant account opening (within 5 minutes)
+- Digital identity verification (via Aadhaar)
+- Completely paperless
+- Immediate debit card activation
+- Instant mobile banking access
+- Real-time account opening status
+
+Eligibility:
+- Age 18-65 years
+- Valid Aadhaar
+- Permanent resident of India
+- Active mobile number and email
+
+Documents Required:
+- Aadhaar (eKYC)
+- PAN (optional initially, required for higher limits)
+- Video KYC completion
+
+Opening Process:
+Step 1: Download mobile app
+Step 2: Enter mobile number and verify OTP
+Step 3: Complete Aadhaar-based eKYC
+Step 4: Set PIN and password
+Step 5: Account number generated instantly
+Step 6: Debit card ordered and delivered
+
+Features Enabled:
+- Full mobile banking access
+- UPI integration
+- Online fund transfers
+- Bill payments
+- Mobile wallet connectivity
+- Digital statement access
+
+Benefits:
+- Instant account opening
+- No paperwork
+- Instant debit card delivery
+- Complete digital experience
+- 24/7 opening availability
+- Zero opening fees
+
+Transaction Limits (Initially):
+- Daily transfer limit: Rs. 1 lakh
+- Monthly limit: Rs. 5 lakh
+- Increases after 6 months or PAN submission
+
+Charges:
+- Account opening: Completely free
+- Maintenance: Nil
+- Debit card: Free
+- All digital transactions: Free
+
+---
+FREQUENTLY ASKED QUESTIONS - SAVINGS ACCOUNTS
+
+Q: Can I have multiple savings accounts?
+A: Yes, you can open multiple savings accounts. However, minimum balance requirement applies separately to each account.
+
+Q: What happens if I don't maintain minimum balance?
+A: A penalty of Rs. 500 per month is charged. After continuous non-maintenance for 6 months, account may be closed.
+
+Q: How are interest rates applied?
+A: Interest is calculated on the daily balance using the formula: (Balance × Rate × Days) / 365. Credited quarterly.
+
+Q: Can I withdraw money anytime?
+A: Yes, savings accounts allow unlimited withdrawals. There are no restrictions on withdrawal frequency or amount.
+
+Q: What is the difference between savings and current account?
+A: Savings accounts earn interest, have withdrawal limits, and minimum balance requirements. Current accounts don't earn interest but have unlimited transactions.
+
+Q: Can I transfer my savings account to another bank?
+A: Yes, you can transfer through IMPS, NEFT, or RTGS. Some banks offer account switching facilities.
+
+Q: How do I update my KYC details?
+A: You can update through internet banking, mobile app, or by visiting branch with required documents.
+
+Q: What is auto-renewal in Fixed Deposits?
+A: When FD matures, if auto-renewal is set, the principal along with interest is automatically deposited for the same tenure at the current interest rate.
+
+Q: Can I take a loan against my savings account balance?
+A: Banks usually provide overdraft facility against salary accounts. For savings accounts, you can take personal loans at standard rates.
+
+Q: How long does account opening take?
+A: Digital accounts open instantly (5 minutes). Regular accounts take 5-7 business days. Branch accounts may take 2-3 days.
+
+================================================================================
+[END OF DOCUMENT]
+================================================================================

@@ -1,0 +1,286 @@
+Category: Banking Products
+Product Name: Recurring deposits
+Keywords: recurring deposit, RD, monthly savings, systematic savings, FD alternative
+Intent Tags: systematic savings, recurring deposit, monthly investment
+FAQ Type: product info
+Banking Service Type: Investment Product
+
+Eligibility:
+- Resident individuals, minors with guardian, senior citizens, NRIs in eligible categories
+- Household and salaried customers
+- Single or joint account holders
+
+Features:
+- Fixed monthly deposit amount
+- Tenure from 6 months to 10 years
+- Automatic renewals and maturity payout
+- Interest compounded quarterly or annually
+
+Benefits:
+- Builds disciplined savings habit
+- Safe guaranteed returns
+- Suitable for children’s education, wedding, travel planning
+- Simple online setup and auto-debit facility
+
+Minimum balance:
+- Minimum monthly deposit: Rs. 100
+- No maximum limit for monthly installments
+
+Interest rates:
+- Standard RD: 5.00% - 6.50% p.a.
+- Higher rates for longer tenures and senior citizens
+
+Required documents:
+- Proof of identity and address
+- PAN card or Form 60/61
+- Passport-sized photograph
+- Nominee details for the account
+
+Charges and fees:
+- No account opening fee
+- Penalty for delayed payment: limited to one month’s interest
+- Account closure charges may apply before minimum tenure
+
+Account opening process:
+1. Choose Recurring Deposit account online or branch.
+2. Set monthly installment and tenure.
+3. Provide KYC documents and nominee details.
+4. Confirm auto-debit instruction and receive deposit certificate.
+
+FAQs:
+Q: Can I start an RD with a small amount?
+A: Yes, recurring deposits can be started with as little as Rs. 100 per month.
+
+Q: What happens if I miss an RD installment?
+A: A late fee may apply and the missed instalment can be recovered based on bank policy.
+
+Synonyms: RD account, recurring savings, monthly deposit account
+
+Category: Banking Products
+Product Name: NRI accounts
+Keywords: NRI account, Non-Resident Indian, NRE account, NRO account, FCNR, repatriation
+Intent Tags: NRI banking, foreign income, repatriable funds, NRIs
+FAQ Type: product info
+Banking Service Type: NRI Banking
+
+Eligibility:
+- Non-Resident Indians (NRIs) and Persons of Indian Origin (PIO)
+- Valid passport and NRI visa/work permit
+- Proof of overseas residence and Indian identity
+
+Features:
+- NRE and NRO account variants
+- Free inward remittance credit
+- Repatriation of funds in NRE/FCNR accounts
+- International debit/credit card with forex benefits
+
+Benefits:
+- Safe rupee savings while abroad
+- Repatriable funds and tax efficiency for NRE
+- Easy management of rupee/non-resident income
+- Online account access from overseas
+
+Minimum balance:
+- NRE savings account: Nil to Rs. 10,000 depending on the plan
+- NRO savings account: Rs. 10,000 minimum balance for some plans
+
+Interest rates:
+- NRE savings: 3.50% - 4.25% p.a.
+- NRO savings: 3.00% - 4.00% p.a.
+- FCNR deposits: 4.00% - 5.25% p.a.
+
+Required documents:
+- Valid passport and overseas visa/work permit
+- NRI proof: employment contract, overseas address proof, residency certificate
+- Indian PAN card and passport-size photographs
+
+Charges and fees:
+- Account maintenance fees based on plan
+- Forex markup, international transaction, and remittance charges
+- Cheque book and statement fees for NRO accounts
+
+Account opening process:
+1. Apply online or visit designated NRI service branch.
+2. Submit NRI KYC documents and overseas address proof.
+3. Choose NRE/NRO/FCNR account type.
+4. Complete account activation and receive banking credentials.
+
+FAQs:
+Q: What is the difference between NRE and NRO accounts?
+A: NRE is repatriable and tax-free on interest for NRIs, while NRO is for income earned in India and is taxable.
+
+Q: Can NRIs open digital accounts?
+A: Yes, many banks allow online or assisted NRI account opening with overseas document verification.
+
+Synonyms: NRI savings, NRI banking account, foreign income account
+
+Category: Banking Products
+Product Name: Student accounts
+Keywords: student account, student savings, campus banking, education banking
+Intent Tags: student banking, education account, young customer banking
+FAQ Type: product info
+Banking Service Type: Deposit Account
+
+Eligibility:
+- Students enrolled in school, college, or university programs
+- Proof of enrollment and student ID required
+- Parent or guardian may be co-applicant for minors
+
+Features:
+- Nil or low minimum balance
+- Free debit card and digital banking access
+- Educational offers, scholarship alerts, student discounts
+- SMS alerts and parental controls
+
+Benefits:
+- Simplified banking for young customers
+- Free ATM withdrawals and cheque books
+- Access to student loans, education offers, and career services
+- Build banking history early
+
+Minimum balance:
+- Typically nil or Rs. 2,500 depending on plan
+
+Interest rates:
+- Savings rate: 3.50% - 4.00% p.a.
+- Preferential rates for student fixed deposits and education deposits
+
+Required documents:
+- Student ID card and enrollment certificate
+- Parent/guardian identity and address proof
+- Aadhaar/PAN if available
+
+Charges and fees:
+- No minimum balance penalty for student accounts
+- Free first debit card and first cheque book
+- Standard charges for additional services
+
+Account opening process:
+1. Select Student Account product online or branch.
+2. Upload student ID, enrollment proof, and parental KYC.
+3. Complete account form and digital verification.
+4. Receive account details and login credentials.
+
+FAQs:
+Q: Can a student account be opened with zero balance?
+A: Yes, most student accounts are designed with no or very low minimum balance.
+
+Q: Can student accounts get loans?
+A: Yes, many banks offer education loans and student personal loans to eligible account holders.
+
+Synonyms: campus account, youth savings account, student banking
+
+Category: Banking Products
+Product Name: Joint accounts
+Keywords: joint account, multiple account holders, family account, joint savings
+Intent Tags: family banking, joint ownership, shared account
+FAQ Type: product info
+Banking Service Type: Deposit Account
+
+Eligibility:
+- Two or more individuals can open a joint account
+- Valid identity and address proof for each account holder
+- Relationship proof may be required for family joint accounts
+
+Features:
+- Multiple signatories and operation modes (either or survivor, jointly)
+- Shared debit card and net banking access
+- Easy fund management for families and partners
+- Nomination and beneficiary support
+
+Benefits:
+- Shared financial control and convenience
+- Simplified household expense management
+- Joint savings for family goals and plans
+- Successor facility in case of account holder death
+
+Minimum balance:
+- Standard minimum balance from Rs. 10,000 for regular joint savings
+- Many plans offer reduced minimums for family or senior joint accounts
+
+Interest rates:
+- Standard savings rate: 3.50% - 4.00% p.a.
+- Senior citizen joint account add-on: +0.25% p.a.
+
+Required documents:
+- Identity proof and address proof for all account holders
+- PAN card or Form 60/61 for each holder
+- Relationship proof, if applicable
+- Nominee details and authorization forms
+
+Charges and fees:
+- Non-maintenance fees if balance not met
+- Additional debit card charges after first card
+- Duplicate statement and cheque book charges
+
+Account opening process:
+1. Choose joint account variant and operation mode.
+2. Submit KYC for all account holders.
+3. Complete joint account opening form and signatories.
+4. Activate account and distribute login details.
+
+FAQs:
+Q: What are the common operation modes for joint accounts?
+A: Options include "Either or Survivor" and "Jointly" based on signatory requirements.
+
+Q: Can a joint account be converted to a single account?
+A: Conversion requires bank approval and KYC updates for remaining holder(s).
+
+Synonyms: shared account, multiple account holder account, family savings account
+
+Category: Banking Products
+Product Name: Digital accounts
+Keywords: digital account, online savings, instant account, paperless account, e-account
+Intent Tags: digital banking, instant account opening, paperless onboarding
+FAQ Type: product info
+Banking Service Type: Deposit Account
+
+Eligibility:
+- Resident individuals aged 18+ with valid mobile and email
+- Aadhaar-linked mobile number preferred for instant verification
+- PAN card or Form 60/61 required
+
+Features:
+- Instant account opening in minutes
+- Paperless KYC using Aadhaar OTP or video verification
+- Mobile banking, UPI, and online fund transfer enabled
+- Virtual debit card and instant netbanking access
+
+Benefits:
+- Fast onboarding with minimal documentation
+- No need to visit branch
+- Ideal for tech-savvy customers and young professionals
+- Easy to upgrade to full savings or salary account
+
+Minimum balance:
+- Nil minimum balance for digital savings plans
+- Maintains flexibility for low-balance customers
+
+Interest rates:
+- Digital savings rate: 3.75% p.a.
+- Higher tier digital plans may offer 4.00% p.a.
+
+Required documents:
+- Aadhaar or any valid identity proof
+- PAN card or Form 60/61
+- Proof of mobile number and email
+
+Charges and fees:
+- No account opening fee
+- Nominal fees for add-on services and physical card issuance
+- Standard transaction fees beyond free limits
+
+Account opening process:
+1. Open the bank app or website.
+2. Choose Digital Account and enter mobile number.
+3. Complete Aadhaar OTP or video KYC.
+4. Receive account number, virtual debit card, and login credentials.
+
+FAQs:
+Q: Can I open a digital account from home?
+A: Yes, digital account opening is fully online with Aadhaar OTP and instant activation.
+
+Q: Can I upgrade my digital account later?
+A: Yes, digital accounts can typically be upgraded to a full savings or salary account.
+
+Synonyms: instant account, paperless savings, e-savings account

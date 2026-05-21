@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Cards | NexGen Bank</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern-ai-assistant.css">
+</head>
+
+<body data-page="cards">
+    <header class="site-header">
+        <a class="brand" href="index.html"><span>NB</span>NexGen Bank</a>
+        <nav class="site-nav">
+            <a href="index.html">Home</a>
+            <a href="loans.html">Loans</a>
+            <a href="cards.html" class="active">Credit Cards</a>
+            <a href="investments.html">Investments</a>
+        </nav>
+        <button type="button" class="small-action" data-track="card-apply-header">Apply</button>
+        <button type="button" class="small-action" data-site-close>Close</button>
+    </header>
+
+    <main>
+        <section class="hero card-hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Credit card recommendation assistant</p>
+                <h1>Rewards that match how you spend.</h1>
+                <p>Ava can recommend cashback, travel, rewards, or premium cards using your browsing signals and
+                    questions.</p>
+                <div class="hero-actions">
+                    <button type="button" class="primary-action" data-track="compare-card-benefits">Compare
+                        benefits</button>
+                    <button type="button" class="secondary-action" data-open-chat="Recommend a credit card for me.">Get
+                        recommendation</button>
+                </div>
+            </div>
+            <div class="card-visual">
+                <img src="assets/credit_card_mockup.png" alt="NexGen premium credit card">
+            </div>
+        </section>
+
+        <section class="product-grid">
+            <article class="product-card">
+                <h2>Cashback</h2>
+                <p>Everyday value for groceries, fuel, bills, and online purchases.</p>
+            </article>
+            <article class="product-card">
+                <h2>Travel</h2>
+                <p>Lounge access, hotel rewards, travel insurance, and forex benefits.</p>
+            </article>
+            <article class="product-card">
+                <h2>Premium</h2>
+                <p>Concierge, higher reward multipliers, purchase protection, and lifestyle privileges.</p>
+            </article>
+        </section>
+    </main>
+
+    <div id="assistant-root"></div>
+    <script src="script.js"></script>
+    <script src="modern-ai-assistant.js"></script>
+</body>
+
+</html>

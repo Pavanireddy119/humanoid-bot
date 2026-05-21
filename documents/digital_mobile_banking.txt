@@ -1,0 +1,132 @@
+Category: Internet & Mobile Banking
+Product Name: Login process
+Keywords: login, internet banking, netbanking, mobile banking, user ID, password
+Intent Tags: login help, account access, online banking
+FAQ Type: service support
+Banking Service Type: Digital Banking
+
+Process:
+- Visit bank website or open mobile app.
+- Enter customer ID or registered mobile number.
+- Authenticate with password and/or biometric login.
+- Use OTP for first login or high-risk transactions.
+
+Security guidelines:
+- Never share OTP, password, PIN, or CVV.
+- Enable two-factor authentication and device binding.
+- Use official bank app and secure Wi-Fi.
+
+Troubleshooting:
+- If login fails, verify credentials and reset password.
+- Clear browser cache or update mobile app.
+- Contact customer care if account is locked.
+
+FAQs:
+Q: How do I log in to mobile banking?
+A: Open the app, enter your customer ID or registered mobile number, enter password, and verify with OTP or biometric data.
+
+Category: Internet & Mobile Banking
+Product Name: Password reset
+Keywords: password reset, forgot password, recover netbanking
+Intent Tags: password help, account access recovery, reset login
+FAQ Type: service support
+Banking Service Type: Digital Banking
+
+Process:
+- Select Forgot Password on login screen.
+- Enter customer ID or registered mobile number.
+- Verify identity with OTP or security questions.
+- Set a new password using required complexity rules.
+
+Security guidelines:
+- Use a unique, strong password that is not reused.
+- Change passwords every 90 days if prompted.
+- Do not save banking passwords on shared devices.
+
+Troubleshooting:
+- Ensure mobile number is registered with the bank.
+- Try password reset again after 15 minutes if OTP expires.
+
+FAQs:
+Q: How do I reset my internet banking password?
+A: Use the Forgot Password link, verify with OTP, and create a new password following the bank’s rules.
+
+Category: Internet & Mobile Banking
+Product Name: UPI services
+Keywords: UPI, Unified Payments Interface, UPI ID, collect request, QR payment
+Intent Tags: fund transfer, instant payment, UPI setup
+FAQ Type: service support
+Banking Service Type: Payments
+
+Features:
+- Create UPI ID and link bank account.
+- Send and receive money instantly.
+- Generate QR codes for merchant payments.
+- Schedule recurring payments for bills.
+
+Security guidelines:
+- Never share UPI PIN or OTP.
+- Verify payee details before confirming UPI payments.
+- Use app lock and biometric authentication.
+
+Transaction limits:
+- Daily limit typically Rs. 1 lakh per UPI ID.
+- Single transaction limit varies, usually Rs. 1 lakh.
+
+Troubleshooting:
+- Failed payment may occur due to network issues or insufficient balance.
+- Retry after verifying UPI ID and bank account linkage.
+
+FAQs:
+Q: Can I use UPI for bill payments?
+A: Yes, UPI supports bill payments, merchant payments, and peer-to-peer transfers.
+
+Category: Internet & Mobile Banking
+Product Name: Fund transfer
+Keywords: fund transfer, NEFT, RTGS, IMPS, P2P, beneficiary
+Intent Tags: money transfer, payment modes, transfer limit
+FAQ Type: service support
+Banking Service Type: Payments
+
+IMPS:
+- Immediate Payment Service for instant transfers 24/7.
+- Upper limit usually Rs. 5 lakhs per transaction.
+- Available on mobile and netbanking.
+
+NEFT:
+- National Electronic Funds Transfer, batch settlement.
+- Available during bank hours and extended windows.
+- No fixed minimum; maximum varies by account type.
+
+RTGS:
+- Real Time Gross Settlement for high-value transfers.
+- Minimum Rs. 2 lakhs per transaction.
+- Settled in real time during banking hours.
+
+Bill payments:
+- Pay utility bills, mobile recharge, credit card bills, insurance premiums.
+- Schedule recurring payments with reminders.
+- Track payment status and history online.
+
+QR payments:
+- Scan merchant QR code in app to pay instantly.
+- Secure with UPI PIN or biometric approval.
+- Ideal for contactless merchant transactions.
+
+Transaction limits:
+- NEFT and RTGS limits are set by bank and RBI.
+- IMPS daily limit: Rs. 5 lakhs.
+- UPI daily limit: Rs. 1 lakh.
+
+Security guidelines:
+- Validate beneficiary details before transfer.
+- Enable transaction alerts and SMS notifications.
+- Report suspicious activity immediately.
+
+Troubleshooting:
+- Failed transactions may refund within 2-4 hours.
+- For pending NEFT/RTGS, check transaction status and contact support.
+
+FAQs:
+Q: What are the differences between IMPS, NEFT, and RTGS?
+A: IMPS is instant 24/7, NEFT is batch-based and available in timed slots, RTGS is for high-value real-time transfers.

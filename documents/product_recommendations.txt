@@ -1,0 +1,39 @@
+Category: Smart Recommendation Data
+Product Name: Product recommendation mapping
+Keywords: student account, travel card, salary account, business loan, cashback card, user intent
+Intent Tags: recommendation, intent mapping, product suggestion
+FAQ Type: recommendation guide
+Banking Service Type: Advisory
+
+Student → student account
+- Recommend student savings accounts with low or no minimum balance, education-friendly features, and campus banking support.
+- Products: Student Savings Account, Student Digital Account, Campus Banking Package.
+
+Traveler → travel card
+- Recommend travel credit cards with lounge access, international usage, travel insurance, and zero forex markup offers.
+- Products: Travel Rewards Card, Premium Travel Credit Card.
+
+Salaried employee → salary account
+- Recommend salary accounts with nil minimum balance, instant salary credit, payroll benefits, and linked personal loan offers.
+- Products: Salary Account, Payroll Plus Account.
+
+Small business owner → business loan
+- Recommend business loans or working capital finance with quick approval, flexible repayment, and tailored current account integration.
+- Products: Business Loan, Overdraft Facility, Working Capital Loan.
+
+Cashback seeker → cashback card
+- Recommend cashback credit cards that earn 3%-5% on groceries, fuel, online shopping, and monthly bill payments.
+- Products: Cashback Credit Card, Rewards Cashback Card.
+
+Customer intent categories:
+- Savings goal → savings account or fixed deposit.
+- Property purchase → home loan.
+- Car purchase → auto loan.
+- Education funding → education loan.
+- Business expansion → business loan or current account bundle.
+
+AI behavior:
+- Answer accurately using product match and intent tags.
+- Recommend products with concise rationale.
+- Maintain professional tone and avoid speculation.
+- Offer next-step guidance such as application channels.

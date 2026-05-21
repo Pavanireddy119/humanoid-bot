@@ -1,0 +1,153 @@
+Category: Loan Services
+Product Name: Personal loans
+Keywords: personal loan, unsecured loan, EMI, quick disbursal, salary account
+Intent Tags: personal finance, emergency loan, debt consolidation, salary customer
+FAQ Type: loan product info
+Banking Service Type: Consumer Loan
+
+Interest rates:
+- 8.00% - 12.00% p.a. based on credit score and income
+- Special employee rate available for salary account customers
+
+Eligibility criteria:
+- Resident individuals aged 21 to 60
+- Minimum monthly income of Rs. 25,000 for salaried applicants
+- Minimum 2 years work experience and 6 months with current employer
+
+EMI details:
+- EMI calculated monthly based on loan amount, rate, and tenure
+- Example: Rs. 5 lakh for 48 months at 10% → approximate EMI Rs. 12,577
+
+Tenure:
+- 12 to 60 months
+- Flexible terms for top-up loans and balance transfer
+
+Processing fees:
+- 1.00% - 2.00% of loan amount
+- Minimum fee Rs. 1,500 and maximum Rs. 15,000
+
+Required documents:
+- Latest salary slips (3 months) or bank statements (6 months)
+- PAN card, Aadhaar, passport, voter ID, or driving license
+- Employment proof and employer details
+
+Loan approval process:
+1. Submit online application or branch form.
+2. Provide income proof and KYC documents.
+3. Bank verifies salary, credit history, and repayment capacity.
+4. Disbursal occurs within 24-72 hours after approval.
+
+Foreclosure rules:
+- Foreclosure allowed after 6 months of repayment.
+- Prepayment penalty: 2% of outstanding principal for part/pre-closure.
+- No penalty on rollover to bank’s balance transfer offers.
+
+FAQs:
+Q: How can I apply for a personal loan?
+A: Apply online through the bank website or mobile app, upload KYC and income documents, and complete the loan application.
+
+Q: What is the typical interest rate for a personal loan?
+A: Personal loan rates range from 8.00% to 12.00% p.a. depending on salary, credit score, and banking relationship.
+
+Category: Loan Services
+Product Name: Home loans
+Keywords: home loan, mortgage, property loan, EMI, property purchase
+Intent Tags: home purchase, property financing, mortgage, retail housing
+FAQ Type: loan product info
+Banking Service Type: Mortgage Loan
+
+Interest rates:
+- 6.50% - 8.50% p.a. for salaried and self-employed applicants
+- Special scheme rates for women borrowers and first-time buyers
+
+Eligibility criteria:
+- Age 21 to 65 at loan maturity
+- Minimum income of Rs. 3 lakhs per annum
+- Stable employment or business income for 2 years
+
+EMI details:
+- EMI based on principal, rate, and tenure
+- Example: Rs. 30 lakh loan at 7% for 20 years → EMI approx. Rs. 23,259
+
+Tenure:
+- 5 to 30 years
+- Longer terms reduce EMI, shorter terms reduce total interest
+
+Processing fees:
+- 0.50% - 1.00% of loan amount
+- Minimum fee Rs. 2,500 and maximum Rs. 60,000
+
+Required documents:
+- Income proof: salary slips, bank statements, ITR copies
+- Property documents: sale deed, builder agreement, title report
+- Identity proofs and address proofs
+- PAN, Aadhaar, passport-size photos
+
+Loan approval process:
+1. Submit application with property and income documents.
+2. Bank verifies credit score, employment, and property title.
+3. Property valuation and legal due diligence performed.
+4. Loan sanctioned and disbursed after documentation.
+
+Foreclosure rules:
+- Prepayment allowed after 12 months.
+- Penalty: 1%-2% on outstanding principal for pre-closure.
+- Floating rate loans may require additional documentation.
+
+FAQs:
+Q: What documents are required for a home loan?
+A: Home loan documents include KYC, salary slips, bank statements, property papers, PAN card, and proof of income.
+
+Q: Can home loan tenure extend beyond 20 years?
+A: Yes, tenures may extend up to 30 years based on applicant age and repayment capacity.
+
+Category: Loan Services
+Product Name: Car loans
+Keywords: car loan, auto finance, vehicle loan, EMI, down payment
+Intent Tags: auto purchase, vehicle financing, car loan eligibility
+FAQ Type: loan product info
+Banking Service Type: Auto Loan
+
+Interest rates:
+- 7.50% - 9.50% p.a. for new cars
+- Slightly higher for used cars and used vehicle refinance
+
+Eligibility criteria:
+- Individuals aged 21 to 65 at loan maturity
+- Stable income and good credit history
+- Minimum down payment of 10% of car value
+
+EMI details:
+- EMI depends on car price, loan amount, tenure, and rate
+- Example: Rs. 8 lakh car loan at 8% for 5 years → EMI approx. Rs. 16,188
+
+Tenure:
+- 12 to 84 months
+- Shorter tenure reduces interest cost, longer tenure lowers EMI
+
+Processing fees:
+- 1.00% of loan amount or Rs. 2,500 minimum
+- Additional documentation fee for used-car financing
+
+Required documents:
+- Vehicle invoice, quotation, and insurance copy
+- Income proof, bank statements, KYC documents
+- Proof of address and identity
+
+Loan approval process:
+1. Choose car loan offer online or at branch.
+2. Submit sales invoice and KYC/income documents.
+3. Bank verifies applicant profile and vehicle information.
+4. Disbursement made to dealer after approval.
+
+Foreclosure rules:
+- Prepayment allowed after 6 months.
+- Part-prepayment penalty: 2% on prepaid principal.
+- No charge for switching to higher EMI frequency.
+
+FAQs:
+Q: Can I finance a used car?
+A: Yes, the bank offers used car loans with specific eligibility and vehicle age limits.
+
+Q: How much down payment is required for a car loan?
+A: Typically 10%-20% of the car purchase price.

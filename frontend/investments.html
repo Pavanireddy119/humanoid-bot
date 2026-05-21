@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investments | NexGen Bank</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern-ai-assistant.css">
+</head>
+
+<body data-page="investments">
+    <header class="site-header">
+        <a class="brand" href="index.html"><span>NB</span>NexGen Bank</a>
+        <nav class="site-nav">
+            <a href="index.html">Home</a>
+            <a href="loans.html">Loans</a>
+            <a href="cards.html">Credit Cards</a>
+            <a href="investments.html" class="active">Investments</a>
+        </nav>
+        <button type="button" class="small-action" data-track="investment-consult-header">Consult</button>
+        <button type="button" class="small-action" data-site-close>Close</button>
+    </header>
+
+    <main>
+        <section class="hero investment-hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Investment guidance</p>
+                <h1>Plan around goals, risk, and time.</h1>
+                <p>Explore deposits, recurring savings, portfolio reviews, and advisory-led investment planning.</p>
+                <div class="hero-actions">
+                    <button type="button" class="primary-action" data-open-chat="Help me plan my investments.">Plan with
+                        Ava</button>
+                    <button type="button" class="secondary-action" data-track="risk-profile">Risk profile</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-table">
+            <h2>Guidance areas</h2>
+            <div class="table-grid">
+                <div><strong>Conservative</strong><span>Deposits, emergency fund planning, and capital
+                        preservation.</span></div>
+                <div><strong>Balanced</strong><span>Diversified funds, recurring investments, and tax-aware
+                        planning.</span></div>
+                <div><strong>Long term</strong><span>Retirement, goal planning, and periodic portfolio reviews.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="assistant-root"></div>
+    <script src="script.js"></script>
+    <script src="modern-ai-assistant.js"></script>
+</body>
+
+</html>

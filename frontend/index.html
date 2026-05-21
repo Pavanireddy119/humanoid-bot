@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Bank | Smart Digital Banking</title>
+
+    <!-- Google Fonts - Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern-ai-assistant.css">
+</head>
+
+<body data-page="home">
+    <!-- Navigation Bar -->
+    <header class="site-header">
+        <div class="header-container">
+            <a class="brand" href="index.html">
+                <span class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </span>
+                <span class="brand-text">NexGen Bank</span>
+            </a>
+
+            <nav class="site-nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <div class="nav-dropdown">
+                    <button class="nav-link nav-dropdown-toggle" type="button">Products</button>
+                    <div class="dropdown-menu">
+                        <a href="loans.html">Loans</a>
+                        <a href="cards.html">Credit Cards</a>
+                        <a href="investments.html">Investments</a>
+                        <a href="#support-section">Customer Support</a>
+                    </div>
+                </div>
+                <a href="loans.html" class="nav-link">Loans</a>
+                <a href="cards.html" class="nav-link">Credit Cards</a>
+                <a href="investments.html" class="nav-link">Investments</a>
+                <a href="#support-section" class="nav-link">Support</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="btn btn-primary btn-rounded" data-track="open-account"
+                    data-open-chat="I want to open an account.">
+                    Open Account
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero home-hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        AI-Powered Banking
+                    </span>
+                    <div class="hero-banner">
+                        <span class="hero-banner-badge">AI-Driven Pre-Approval</span>
+                        <p><strong>Pre-approved personal loan available instantly.</strong> ADYA can calculate your EMI, compare rates, and propose the best offer based on your profile.</p>
+                    </div>
+                    <h1>Smart Banking for the <span class="highlight">Digital Generation</span></h1>
+                    <p class="hero-description">Experience the future of banking with intelligent insights, personalized
+                        recommendations, and 24/7 AI assistance. Manage accounts, loans, cards, and investments — all in
+                        one place.</p>
+
+                    <div class="hero-cta-group">
+                        <a class="btn btn-primary btn-lg" href="loans.html" data-track="explore-loans">
+                            <span>Explore Loans</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                        <a class="btn btn-secondary btn-lg" href="cards.html" data-track="compare-cards">
+                            <span>Compare Cards</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="hero-trust-badges">
+                        <div class="trust-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                            <span>Bank-Grade Security</span>
+                        </div>
+                        <div class="trust-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg>
+                            <span>24/7 AI Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="floating-cards">
+                        <div class="float-card card-1">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                                    <line x1="1" y1="10" x2="23" y2="10" />
+                                </svg>
+                            </div>
+                            <div class="card-info">
+                                <strong>Savings Account</strong>
+                                <span>Up to 4.5% APY</span>
+                            </div>
+                        </div>
+
+                        <div class="float-card card-2">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23" />
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
+                            </div>
+                            <div class="card-info">
+                                <strong>Personal Loan</strong>
+                                <span>From 8.5% APR</span>
+                            </div>
+                        </div>
+
+                        <div class="float-card card-3">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                                    <line x1="7" y1="7" x2="7.01" y2="7" />
+                                </svg>
+                            </div>
+                            <div class="card-info">
+                                <strong>Rewards Card</strong>
+                                <span>5% Cashback</span>
+                            </div>
+                        </div>
+
+                        <div class="float-card card-4 glass-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                                    <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                                </svg>
+                            </div>
+                            <div class="card-info">
+                                <strong>Investments</strong>
+                                <span>AI-Powered Portfolio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features/Metrics Band -->
+        <section class="metrics-band">
+            <div class="container">
+                <div class="metrics-grid">
+                    <article class="metric-item">
+                        <div class="metric-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </div>
+                        <div class="metric-content">
+                            <strong>24/7</strong>
+                            <span>Digital Banking Support</span>
+                        </div>
+                    </article>
+                    <article class="metric-item">
+                        <div class="metric-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </div>
+                        <div class="metric-content">
+                            <strong>0</strong>
+                            <span>Hidden Charges</span>
+                        </div>
+                    </article>
+                    <article class="metric-item">
+                        <div class="metric-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                            </svg>
+                        </div>
+                        <div class="metric-content">
+                            <strong>Fast</strong>
+                            <span>Loan & Card Guidance</span>
+                        </div>
+                    </article>
+                    <article class="metric-item">
+                        <div class="metric-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <div class="metric-content">
+                            <strong>Secure</strong>
+                            <span>Fraud & Account Protection</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Cards Section -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Our Services</span>
+                    <h2>Banking Products Designed for You</h2>
+                    <p>Choose from our range of intelligent banking solutions tailored to your financial goals.</p>
+                </div>
+
+                <div class="product-grid">
+                    <a class="product-card" href="index.html" data-track="savings-account-card">
+                        <div class="product-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 7h16v10H4z" />
+                                <path d="M8 11h8" />
+                                <path d="M8 15h6" />
+                            </svg>
+                        </div>
+                        <h3>Savings Account</h3>
+                        <p>Open a smart savings account with high interest, instant statements, and seamless digital
+                            onboarding.</p>
+                        <span class="product-card-link">
+                            Explore Savings
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </span>
+                    </a>
+
+                    <a class="product-card" href="loans.html" data-track="loan-card">
+                        <div class="product-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 21h18" />
+                                <path d="M5 21V7l8-4 8 4v14" />
+                                <path d="M17 21v-8H7v8" />
+                                <path d="M9 9h1v1" />
+                                <path d="M9 13h1v1" />
+                                <path d="M14 9h1v1" />
+                                <path d="M14 13h1v1" />
+                            </svg>
+                        </div>
+                        <h3>Loan Assistant</h3>
+                        <p>Compare EMI, tenure, eligibility, processing fees, and repayment flexibility with AI-powered
+                            recommendations.</p>
+                        <span class="product-card-link">
+                            Explore Loans
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </span>
+                    </a>
+
+                    <a class="product-card" href="cards.html" data-track="credit-card-card">
+                        <div class="product-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                                <line x1="1" y1="10" x2="23" y2="10" />
+                            </svg>
+                        </div>
+                        <h3>Card Recommendation</h3>
+                        <p>Find cashback, travel, rewards, or premium cards based on your spending behavior and
+                            lifestyle.</p>
+                        <span class="product-card-link">
+                            Compare Cards
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </span>
+                    </a>
+
+                    <a class="product-card" href="investments.html" data-track="investment-card">
+                        <div class="product-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                                <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                            </svg>
+                        </div>
+                        <h3>Investment Guidance</h3>
+                        <p>Discuss risk, time horizon, deposits, mutual funds, and portfolio planning with intelligent
+                            insights.</p>
+                        <span class="product-card-link">
+                            Start Investing
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="insights-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">AI Insights</span>
+                    <h2>Real-time intelligence that guides every financial decision</h2>
+                    <p>ADYA monitors behavior across the site, predicts what you need next, and surfaces the smartest recommendations instantly.</p>
+                </div>
+                <div class="insights-grid">
+                    <article class="insight-card">
+                        <span class="insight-icon">🤖</span>
+                        <h3>Intent Detection</h3>
+                        <p>ADYA identifies when you are comparing loans, cards, or investments and provides context-aware guidance the moment you hesitate.</p>
+                    </article>
+                    <article class="insight-card">
+                        <span class="insight-icon">📊</span>
+                        <h3>Dynamic Recommendations</h3>
+                        <p>Banking products are matched to your profile, spending behavior, and goals in real time — from high-yield savings to premium rewards cards.</p>
+                    </article>
+                    <article class="insight-card">
+                        <span class="insight-icon">🚀</span>
+                        <h3>Exit-Intent Intervention</h3>
+                        <p>If you move away from a page or pause while deciding, ADYA proactively offers the best next step before you leave.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="support-section" class="support-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Customer Engagement</span>
+                    <h2>Omni-channel support powered by AI</h2>
+                    <p>NextGen Bank uses intelligent guidance, proactive alerts, and a support assistant to keep every customer journey simple, secure, and seamless.</p>
+                </div>
+                <div class="support-grid">
+                    <article class="support-card">
+                        <span class="support-icon">💡</span>
+                        <h3>AI Banking Assistant</h3>
+                        <p>Receive proactive suggestions while browsing loans, cards, accounts, and investments.</p>
+                    </article>
+                    <article class="support-card">
+                        <span class="support-icon">📞</span>
+                        <h3>24/7 Support</h3>
+                        <p>Access expert help anytime with intelligent routing and live follow-up requests.</p>
+                    </article>
+                    <article class="support-card">
+                        <span class="support-icon">🔒</span>
+                        <h3>Secure Banking</h3>
+                        <p>Trust bank-grade protection, fraud monitoring, OTP alerts, and instant card control.</p>
+                    </article>
+                    <article class="support-card">
+                        <span class="support-icon">⚡</span>
+                        <h3>Fast Product Discovery</h3>
+                        <p>Compare products instantly and receive personalised recommendations based on your profile.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Client Success</span>
+                    <h2>Enterprise-grade AI banking that converts.</h2>
+                    <p>ADYA turns browsing behavior into actionable recommendations and real relationships with prospective customers.</p>
+                </div>
+                <div class="testimonial-grid">
+                    <article class="testimonial-card">
+                        <p>“The AI assistant made our digital lending experience feel premium, intuitive, and highly personalized. It helped our customers complete applications faster.”</p>
+                        <strong>— Neha R., Head of Digital Banking</strong>
+                    </article>
+                    <article class="testimonial-card">
+                        <p>“ADYA’s proactive guidance reduced confusion on product pages and created a sense of trust for enterprise clients.”</p>
+                        <strong>— Samuel K., Product Director</strong>
+                    </article>
+                    <article class="testimonial-card">
+                        <p>“This platform feels like a relationship manager built directly into the bank website. The AI recommendations are genuinely smart.”</p>
+                        <strong>— Priya M., CX Leader</strong>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consultation Form Section -->
+        <section class="consultation-section">
+            <div class="container">
+                <div class="consultation-card">
+                    <div class="consultation-content">
+                        <span class="section-tag">Get Started</span>
+                        <h2>Start a Quick Consultation</h2>
+                        <p>Our AI assistant detects your needs and offers personalized help before you even ask. Get
+                            expert guidance on any banking product.</p>
+
+                        <div class="consultation-features">
+                            <div class="consult-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                                <span>Personalized Recommendations</span>
+                            </div>
+                            <div class="consult-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                                <span>Instant Responses</span>
+                            </div>
+                            <div class="consult-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                                <span>No Obligation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="assistant-lead-form" class="consultation-form" data-form-id="homepage-consultation">
+                        <div class="form-group">
+                            <label for="consult-name">Full Name</label>
+                            <input type="text" id="consult-name" name="name" placeholder="Enter your full name"
+                                autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="consult-email">Email Address</label>
+                            <input type="email" id="consult-email" name="email" placeholder="Enter your email"
+                                autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="consult-phone">Phone Number</label>
+                            <input type="tel" id="consult-phone" name="phone" placeholder="Enter your phone number"
+                                autocomplete="tel" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="consult-product">Interested Product</label>
+                            <select id="consult-product" name="interested_product" required>
+                                <option value="">Select a product</option>
+                                <option>Home Loan</option>
+                                <option>Personal Loan</option>
+                                <option>Rewards Credit Card</option>
+                                <option>Travel Credit Card</option>
+                                <option>Investment Planning</option>
+                                <option>Savings Account</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" data-track="lead-submit">
+                            Request Callback
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <span class="brand-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                <path d="M2 17l10 5 10-5" />
+                                <path d="M2 12l10 5 10-5" />
+                            </svg>
+                        </span>
+                        <span class="brand-text">NexGen Bank</span>
+                    </a>
+                    <p>Smart digital banking for the modern generation. Powered by AI, built for you.</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Products</h4>
+                        <a href="loans.html">Loans</a>
+                        <a href="cards.html">Credit Cards</a>
+                        <a href="investments.html">Investments</a>
+                        <a href="#">Savings Accounts</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <a href="#">About Us</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Press</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <a href="#">Help Center</a>
+                        <a href="#">Security</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 NexGen Bank. All rights reserved. Member FDIC.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Assistant Root -->
+    <div id="assistant-root"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="modern-ai-assistant.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loans | NexGen Bank</title>
+    <meta name="description" content="Explore loan options with NexGen Bank. Compare home, personal, and auto loans, check eligibility, and get personalized AI assistance.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern-ai-assistant.css">
+</head>
+<body data-page="loans">
+    <header class="site-header">
+        <a class="brand" href="index.html"><span>NB</span>NexGen Bank</a>
+        <nav class="site-nav">
+            <a href="index.html">Home</a>
+            <a href="loans.html" class="active">Loans</a>
+            <a href="cards.html">Credit Cards</a>
+            <a href="investments.html">Investments</a>
+        </nav>
+        <button type="button" class="small-action" data-track="loan-apply-header">Apply</button>
+        <button type="button" class="small-action" data-site-close>Close</button>
+    </header>
+
+    <main>
+        <section class="hero loan-hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Loan recommendation assistant</p>
+                <h1>Choose a loan with clarity.</h1>
+                <p>Compare home, personal, and auto loans by EMI, tenure, fees, repayment comfort, and eligibility.</p>
+                <div class="hero-actions">
+                    <button type="button" class="primary-action" data-track="calculate-emi">Calculate EMI</button>
+                    <button type="button" class="secondary-action" data-open-chat="I need help choosing a loan.">Ask
+                        Ava</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-table">
+            <h2>Loan options</h2>
+            <div class="table-grid">
+                <div><strong>Home Loan</strong><span>Long tenure, property-backed funding, balance transfer support.</span></div>
+                <div><strong>Personal Loan</strong><span>Fast unsecured funding for planned or urgent expenses.</span></div>
+                <div><strong>Auto Loan</strong><span>Vehicle financing with flexible down payment choices.</span></div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div>
+                <p class="eyebrow">Abandoned form trigger</p>
+                <h2>Check eligibility</h2>
+                <p>If this form is left incomplete, the assistant offers recovery help automatically.</p>
+            </div>
+            <form class="lead-form" data-form-id="loan-eligibility">
+                <input name="income" placeholder="Monthly income">
+                <input name="amount" placeholder="Loan amount">
+                <select name="loan_type">
+                    <option value="">Loan type</option>
+                    <option>Home loan</option>
+                    <option>Personal loan</option>
+                    <option>Auto loan</option>
+                </select>
+                <button type="submit" class="primary-action" data-track="loan-form-submit">Continue</button>
+            </form>
+        </section>
+
+        <!-- FAQ Accordion Section -->
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <button class="faq-question" type="button">How is my loan eligibility determined?</button>
+                <div class="faq-answer" style="display:none;">
+                    <p>Eligibility is based on your income, credit score, existing debts, and the loan amount you request. Our AI assistant can run a quick pre‑qualification.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button">What documents are required?</button>
+                <div class="faq-answer" style="display:none;">
+                    <p>Typical documents include ID proof, address proof, income proof (payslip or tax filing), and for home loans, property documents.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button">Can I pre‑pay my loan without penalty?</button>
+                <div class="faq-answer" style="display:none;">
+                    <p>Yes, most of our loan products allow penalty‑free pre‑payment. Check the specific product details in the loan offer.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="assistant-root"></div>
+    <script src="script.js"></script>
+    <script src="modern-ai-assistant.js"></script>
+    <script>
+        // Simple FAQ accordion logic
+        document.querySelectorAll('.faq-question').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const isOpen = answer.style.display === 'block';
+                // Close any open answer
+                document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+                // Toggle current
+                answer.style.display = isOpen ? 'none' : 'block';
+            });
+        });
+    </script>
+</body>
+</html>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern-ai-assistant.css">
+</head>
+
+<body data-page="loans">
+    <header class="site-header">
+        <a class="brand" href="index.html"><span>NB</span>NexGen Bank</a>
+        <nav class="site-nav">
+            <a href="index.html">Home</a>
+            <a href="loans.html" class="active">Loans</a>
+            <a href="cards.html">Credit Cards</a>
+            <a href="investments.html">Investments</a>
+        </nav>
+        <button type="button" class="small-action" data-track="loan-apply-header">Apply</button>
+        <button type="button" class="small-action" data-site-close>Close</button>
+    </header>
+
+    <main>
+        <section class="hero loan-hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Loan recommendation assistant</p>
+                <h1>Choose a loan with clarity.</h1>
+                <p>Compare home, personal, and auto loans by EMI, tenure, fees, repayment comfort, and eligibility.</p>
+                <div class="hero-actions">
+                    <button type="button" class="primary-action" data-track="calculate-emi">Calculate EMI</button>
+                    <button type="button" class="secondary-action" data-open-chat="I need help choosing a loan.">Ask
+                        Ava</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-table">
+            <h2>Loan options</h2>
+            <div class="table-grid">
+                <div><strong>Home Loan</strong><span>Long tenure, property-backed funding, balance transfer
+                        support.</span></div>
+                <div><strong>Personal Loan</strong><span>Fast unsecured funding for planned or urgent expenses.</span>
+                </div>
+                <div><strong>Auto Loan</strong><span>Vehicle financing with flexible down payment choices.</span></div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div>
+                <p class="eyebrow">Abandoned form trigger</p>
+                <h2>Check eligibility</h2>
+                <p>If this form is left incomplete, the assistant offers recovery help automatically.</p>
+            </div>
+            <form class="lead-form" data-form-id="loan-eligibility">
+                <input name="income" placeholder="Monthly income">
+                <input name="amount" placeholder="Loan amount">
+                <select name="loan_type">
+                    <option value="">Loan type</option>
+                    <option>Home loan</option>
+                    <option>Personal loan</option>
+                    <option>Auto loan</option>
+                </select>
+                <button type="submit" class="primary-action" data-track="loan-form-submit">Continue</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="assistant-root"></div>
+    <script src="script.js"></script>
+    <script src="modern-ai-assistant.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+Category: Customer Support Knowledge
+Product Name: Debit card blocked
+Keywords: debit card block, lost card, stolen card, block card, card security
+Intent Tags: card safety, fraud prevention, emergency support
+FAQ Type: issue resolution
+Banking Service Type: Card Services
+
+Process:
+- Immediately log in to mobile banking.
+- Navigate to Card Services and select Block Debit Card.
+- Confirm block via OTP.
+- Request replacement card delivery.
+
+Security guidelines:
+- Report lost or stolen cards immediately.
+- Do not share PIN, CVV, or OTP with anyone.
+
+Troubleshooting:
+- If card is blocked erroneously, contact customer care for reactivation.
+- Use temporary virtual debit card for online payments until replacement arrives.
+
+FAQs:
+Q: How can I block my debit card?
+A: Block your debit card instantly through the mobile app, internet banking, or 24/7 customer care.
+
+Category: Customer Support Knowledge
+Product Name: Failed transactions
+Keywords: failed transaction, refund timeline, declined payment, transaction reversal
+Intent Tags: transaction support, refund, failed payment, dispute
+FAQ Type: issue resolution
+Banking Service Type: Payments
+
+Guidance:
+- Verify the error message in the app.
+- Confirm account balance and beneficiary details.
+- For failed NEFT/RTGS, check if amount was debited and contact support.
+
+Refund timelines:
+- IMPS and UPI failed payments are usually reversed within 30 minutes.
+- NEFT/RTGS reversals may take 1-2 working days.
+- Merchant settlement issues can take up to 7 business days.
+
+Troubleshooting:
+- Provide transaction reference number and date.
+- Keep screenshots of error messages.
+- Escalate to grievance desk if reversal is delayed.
+
+FAQs:
+Q: What happens if a fund transfer fails?
+A: Failed transfers are usually reversed automatically; contact support with transaction details if reversal is delayed.
+
+Category: Customer Support Knowledge
+Product Name: Refund timelines
+Keywords: refund, transaction reversal, failed payment, credit timeline
+Intent Tags: refund status, delayed refund, payment dispute
+FAQ Type: issue resolution
+Banking Service Type: Payments
+
+Expected timelines:
+- UPI/IMPS refunds: within 30 minutes to 2 hours.
+- NEFT/RTGS refunds: 1-2 working days.
+- Merchant cancellations or chargebacks: up to 7 business days.
+
+Customer action:
+- Track dispute through mobile banking.
+- Provide bank with payment reference and merchant details.
+- Follow up if refund exceeds standard timeline.
+
+FAQs:
+Q: How long does a failed transaction refund take?
+A: Refunds typically process within a few hours for instant payments and 1-2 days for NEFT/RTGS.
+
+Category: Customer Support Knowledge
+Product Name: KYC update process
+Keywords: KYC update, address update, PAN update, Aadhaar linking, KYC documents
+Intent Tags: KYC, document update, compliance, account update
+FAQ Type: process support
+Banking Service Type: Account Services
+
+Process:
+- Submit updated documents online or at branch.
+- Use digital KYC if enabled on the mobile app.
+- Bank verifies documents and updates account within 2-3 working days.
+
+Aadhaar linking:
+- Link Aadhaar via internet banking, mobile app, or branch.
+- Enter Aadhaar number and complete OTP verification.
+- Ensure mobile number is active and linked to Aadhaar.
+
+PAN update:
+- Submit PAN copy or update request form.
+- Use branch or digital upload.
+- Provide identity and address proofs if PAN is new or changed.
+
+Cheque book requests:
+- Request via netbanking, mobile app, or branch.
+- Choose address and number of leaves.
+- Delivery typically within 5-7 business days.
+
+Branch locator:
+- Use bank website or app branch locator.
+- Search by city, pin code, or service type.
+
+ATM locator:
+- Find nearest ATMs through mobile app or website.
+- Filter by cash availability, deposit acceptance, and accessibility.
+
+Complaint registration:
+- Register through customer care, branch, or online grievance form.
+- Note complaint reference number.
+- Expect resolution within 7 business days.
+
+Fraud reporting:
+- Report unauthorized activity immediately.
+- Block affected cards and change passwords.
+- Bank investigates and may reverse fraudulent transactions.
+
+FAQs:
+Q: How do I update my Aadhaar with the bank?
+A: Link or submit your Aadhaar through mobile banking or branch and verify with OTP for a secure update.

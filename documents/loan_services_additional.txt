@@ -1,0 +1,156 @@
+Category: Loan Services
+Product Name: Education loans
+Keywords: education loan, student loan, tuition loan, academic loan, study loan
+Intent Tags: education financing, student loan, course fees, overseas education
+FAQ Type: loan product info
+Banking Service Type: Education Loan
+
+Interest rates:
+- 8.50% - 11.50% p.a. depending on course and collateral
+- Concessional rates for students with strong academic records
+
+Eligibility criteria:
+- Student enrolled in recognized Indian or international institution
+- Co-applicant required (parent/guardian or spouse)
+- Valid admission letter and course fee schedule
+
+EMI details:
+- EMI starts after moratorium period or after course completion
+- Example: Rs. 10 lakh for 10 years at 10% → EMI approx. Rs. 13,215
+
+Tenure:
+- 5 to 15 years depending on course and repayment capacity
+- Moratorium period available during study
+
+Processing fees:
+- 0.50% - 1.00% of loan amount
+- Minimum fee Rs. 1,500 and maximum Rs. 20,000
+
+Required documents:
+- Admission letter from institution
+- Fee structure and course details
+- Identity and address proof of student and co-applicant
+- PAN card, Aadhaar, passport-size photographs
+- Income proof of co-applicant (salary slips, ITR, bank statements)
+
+Loan approval process:
+1. Submit application with academic and admission documents.
+2. Bank verifies institution credentials and repayment capacity.
+3. Loan sanctioned based on co-applicant income and credit profile.
+4. Disbursement to institution as per fee schedule.
+
+Foreclosure rules:
+- Prepayment allowed any time after disbursement.
+- Penalty may apply as per bank policy on outstanding principal.
+- No-cost foreclosure may be available under special schemes.
+
+FAQs:
+Q: Can education loan EMIs start after I finish my course?
+A: Yes, many education loans offer a moratorium during study and start EMI after course completion.
+
+Q: Do I need a co-applicant for an education loan?
+A: Yes, a co-applicant is typically required for education loans to support repayment capacity.
+
+Category: Loan Services
+Product Name: Gold loans
+Keywords: gold loan, loan against gold, gold collateral, pledging jewellery
+Intent Tags: gold collateral, short-term finance, working capital
+FAQ Type: loan product info
+Banking Service Type: Secured Loan
+
+Interest rates:
+- 7.00% - 10.00% p.a. based on loan-to-value ratio
+- Lower rates for higher gold purity and longer relationships
+
+Eligibility criteria:
+- Resident individuals and business owners
+- Gold jewellery, coins, or bars accepted as collateral
+- KYC documents and ownership proof required
+
+EMI details:
+- EMIs can be structured monthly or quarterly
+- Example: Rs. 2 lakh loan at 8% for 12 months → EMI approx. Rs. 17,960
+
+Tenure:
+- 3 months to 36 months
+- Renewals possible at maturity
+
+Processing fees:
+- 0.50% - 1.00% of loan amount
+- Minimum processing fee Rs. 500
+
+Required documents:
+- Proof of identity and address
+- PAN card or Form 60/61
+- Gold purchase invoice or ownership proof
+- Passport-size photograph
+
+Loan approval process:
+1. Submit gold collateral and KYC documents.
+2. Bank inspects and values gold.
+3. Loan amount sanctioned based on pledged gold value.
+4. Funds disbursed quickly, often same day.
+
+Foreclosure rules:
+- Foreclosure permitted anytime before maturity.
+- Penalty may apply as per bank policy.
+- Gold returned after loan closure.
+
+FAQs:
+Q: Can I pledge gold jewellery for a loan?
+A: Yes, bank accepts gold jewellery, coins, or bars as collateral for gold loans.
+
+Q: How quickly is a gold loan disbursed?
+A: Gold loans are usually disbursed quickly after valuation, often on the same day.
+
+Category: Loan Services
+Product Name: Business loans
+Keywords: business loan, working capital, MSME loan, enterprise finance, commercial loan
+Intent Tags: business finance, working capital, SME loan, commercial borrowing
+FAQ Type: loan product info
+Banking Service Type: Business Loan
+
+Interest rates:
+- 9.00% - 15.00% p.a. depending on business profile and collateral
+- Preferential rates for established MSMEs and trade partners
+
+Eligibility criteria:
+- Proprietorships, partnerships, LLPs, private companies
+- Minimum 2 years of business operation generally required
+- Positive cash flow and turnover proof
+
+EMI details:
+- EMI based on loan amount, rate, and tenure
+- Example: Rs. 20 lakh loan at 10% for 5 years → EMI approx. Rs. 42,475
+
+Tenure:
+- 12 months to 120 months depending on purpose
+- Working capital loans may carry shorter terms
+
+Processing fees:
+- 1.00% - 2.00% of loan amount
+- Minimum fee Rs. 5,000 and maximum Rs. 50,000
+
+Required documents:
+- Business registration documents, GSTIN, PAN
+- Financial statements or bank statements
+- Proof of business address and identity of promoters
+- Income proof and project report if applicable
+
+Loan approval process:
+1. Submit business plan and financial documents.
+2. Bank assesses creditworthiness and business viability.
+3. Collateral or third-party guarantee evaluated if needed.
+4. Loan sanctioned and disbursed after documentation.
+
+Foreclosure rules:
+- Prepayment allowed with penalty based on outstanding principal.
+- No-cost prepayment may be available under select offers.
+- Close account by repaying the outstanding amount.
+
+FAQs:
+Q: What is a working capital loan?
+A: A working capital loan helps businesses manage cash flow, purchase inventory, and cover operating expenses.
+
+Q: Can I get a business loan without collateral?
+A: Unsecured business loans are available for small businesses with strong credit and cash flow, though terms may vary.

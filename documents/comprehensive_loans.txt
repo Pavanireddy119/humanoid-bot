@@ -1,0 +1,671 @@
+================================================================================
+LOANS - COMPREHENSIVE KNOWLEDGE BASE
+================================================================================
+[METADATA: category=loans, product=loans, keywords=loan,emi,interest,tenure,eligibility,approval]
+
+---
+SECTION 1: PERSONAL LOANS
+[keywords: personal, loan, unsecured, quick, EMI, salary]
+
+What is a Personal Loan?
+An unsecured loan provided based on creditworthiness and income. Quick approval and flexible usage. No collateral required. Best for urgent financial needs.
+
+Eligibility Criteria:
+- Age: 25-60 years
+- Stable monthly income: Minimum Rs. 25,000
+- Good credit score: 750+ (preferred)
+- Employed or self-employed
+- No defaults in past
+- Minimum job tenure: 6 months for salaried, 2 years for self-employed
+
+Loan Amount:
+- Minimum: Rs. 50,000
+- Maximum: Rs. 50 lakh
+- Usually 10-15 times monthly income
+
+Interest Rates:
+- Base rate: 7.5% - 12% per annum
+- Depends on credit score and salary
+- Excellent credit: 7.5% - 8.5%
+- Good credit: 8.5% - 10%
+- Average credit: 10% - 12%
+- Personal rates vary by bank
+
+Tenure Options:
+- Minimum: 12 months
+- Maximum: 72 months (6 years)
+- Common tenures: 12, 24, 36, 48, 60 months
+
+Loan Amount Calculator (Example):
+Loan Amount: Rs. 2,00,000
+Tenure: 24 months (2 years)
+Interest Rate: 10% per annum
+Monthly EMI = Rs. 9,200 (approximately)
+Total Amount Payable = Rs. 2,20,800
+Total Interest = Rs. 20,800
+
+EMI Calculation Formula:
+EMI = [P × R × (1+R)^n] / [(1+R)^n - 1]
+Where:
+- P = Loan amount
+- R = Monthly interest rate (Annual rate / 12)
+- n = Number of months
+
+Processing Fee:
+- Typically 1-2% of loan amount
+- Rs. 1,000 - Rs. 10,000 (varies)
+- May be waived for preferred customers
+- Charged at disbursement time
+
+Eligibility Documents Required:
+1. Identity Proof: Aadhaar, PAN, Passport, Voter ID
+2. Address Proof: Utility bill, Rental agreement
+3. Income Proof: 
+   - Salaried: Last 3 months salary slip, Form 16
+   - Self-employed: ITR, Business proof, Bank statements
+4. Employment Proof: Job letter, Appointment letter
+5. Bank Statements: Last 6 months
+6. Photograph: Recent colored passport size
+7. CIBIL/Credit Score Report
+
+Loan Approval Process:
+Step 1: Submit application with documents
+Step 2: Bank verifies eligibility and credit score
+Step 3: Credit assessment (2-3 days)
+Step 4: Loan approval (usually within 7 days)
+Step 5: Disbursal of amount to account (1-2 days)
+Total Timeline: 7-10 business days
+
+Features:
+- No collateral required
+- Flexible tenure
+- Easy documentation
+- Quick approval
+- Partial prepayment allowed
+- Full prepayment (after 1 year, may have penalty)
+- Loan protection insurance available
+
+Benefits:
+- Instant funds for any purpose
+- No questions on usage
+- Competitive interest rates
+- Flexible EMI options
+- Balance transfer facility available
+- Top-up loan facility after 12 months
+
+Charges:
+- Processing fee: 1-2%
+- Pre-closure charges: 1-2% of outstanding balance
+- Late payment charges: Rs. 500-1000
+- EMI bounce charges: Rs. 300-500
+- Loan protection insurance: Optional
+
+---
+SECTION 2: HOME LOANS
+[keywords: home, loan, property, mortgage, EMI, tenure, house]
+
+What is a Home Loan?
+A long-term secured loan for purchasing, constructing, or renovating a residential property. The property itself acts as collateral.
+
+Purpose of Home Loan:
+1. Buying ready property
+2. Constructing new house
+3. Purchasing land for construction
+4. Renovating/repairing property
+5. Extending existing property
+6. Balance transfer from other bank
+
+Eligibility Criteria:
+- Age: 25-70 years (at loan maturity age 65-70)
+- Stable employment: Minimum 2 years
+- Monthly income: Minimum Rs. 50,000
+- Good credit score: 700+
+- Debt-to-income ratio: Less than 50%
+- Property value acceptable to bank
+
+Loan Amount:
+- Minimum: Rs. 10 lakh
+- Maximum: Rs. 1 crore+ (depends on income and property value)
+- LTV Ratio: Up to 80-90% of property value
+
+Interest Rates (2024):
+- Floating rate: 8.5% - 9.5% per annum
+- Fixed rate: 8.75% - 9.75% per annum
+- Rates vary based on credit score
+- Excellent credit: Lower rates (8.5%)
+- Good credit: Standard rates (9.0%)
+- Average credit: Higher rates (9.5%+)
+
+Tenure Options:
+- Minimum: 5 years
+- Maximum: 30 years
+- Common: 15-20 years
+- Longer tenure = lower EMI but more interest
+
+EMI Example:
+Loan Amount: Rs. 50,00,000
+Tenure: 20 years (240 months)
+Interest Rate: 9% per annum
+Monthly EMI ≈ Rs. 44,900
+Total Interest ≈ Rs. 27,76,000
+
+Processing & Charges:
+- Processing fee: 0.5-1% of loan amount
+- Pre-approval fee: Rs. 500-2000
+- Document verification: Rs. 1000
+- Legal/Stamp duty: 4-6% of property value (varies by state)
+- Property registration: 1-4% (state dependent)
+- Mortgage registration: 0.5-1%
+- Home insurance: Compulsory (0.15% per annum)
+
+Required Documents:
+1. Identity and address proof
+2. Salary slips (last 6 months)
+3. Form 16 and ITR (last 2 years)
+4. Employment letter
+5. Bank statements (last 6 months)
+6. Property documents:
+   - Title deeds
+   - Sale agreement
+   - Municipal approval
+   - Khata certificate
+   - NOC from builder/seller
+7. Photograph
+8. Age proof
+
+Approval Process:
+Step 1: Pre-approval (credit check) - 2-3 days
+Step 2: Property valuation - 5-7 days
+Step 3: Document verification - 3-5 days
+Step 4: Final approval - 2-3 days
+Step 5: Disbursal - 1-2 days
+Total: 15-25 days (sometimes up to 30-45 days)
+
+Disbursal Options:
+- Single disbursal (for ready property)
+- Staged disbursal (during construction)
+- Stage-wise disbursement (foundation, first floor, second floor, etc.)
+
+Features:
+- Floating or fixed rate options
+- Balance transfer from other bank
+- Home improvement loan combo
+- Insurance protection
+- Partial pre-payment allowed (usually free)
+- Full pre-payment allowed (may have penalty)
+- Top-up facility available
+
+Benefits:
+- Long tenure (up to 30 years)
+- Competitive rates (lowest among loans)
+- Tax benefits under Section 80C and 24
+- Flexible disbursement
+- Overdraft facility available
+
+Tax Benefits:
+1. Principal repayment: Up to Rs. 1.5 lakh deduction under Section 80C (5-year limit)
+2. Interest payment: Up to Rs. 2 lakh deduction under Section 24(b) (self-occupied property)
+3. Self-occupied property: More deductions
+4. Rented property: Interest fully deductible
+
+Foreclosure/Pre-closure:
+- Allowed after 1 year usually
+- Penalty: 1-3% of outstanding balance (varies)
+- Foreclosure notice: 2-4 weeks advance
+- No-cost pre-closure: After 7-10 years (some banks)
+
+Loan Tenure Extension:
+- Can increase tenor (if remaining income/age allows)
+- Can reduce EMI or shorten tenure
+- Top-up available after 12-24 months
+
+---
+SECTION 3: CAR LOANS / AUTO LOANS
+[keywords: car, auto, vehicle, loan, bike, EMI, tenure]
+
+What is a Car Loan?
+A secured loan to finance purchase of new or used vehicles. Vehicle serves as collateral. Quick disbursal and easy approvals.
+
+Eligibility:
+- Age: 25-65 years
+- Stable income: Minimum Rs. 30,000 per month
+- Good credit score: 700+
+- Employment tenure: Minimum 2 years (salaried), 3 years (self-employed)
+- Valid driving license required
+
+Loan Amount:
+- New car: Up to 85-90% of vehicle cost
+- Used car: Up to 70-75% of vehicle cost
+- Maximum loan: Rs. 30 lakh (usually)
+
+Interest Rates:
+- New car: 8.0% - 10.5% per annum
+- Used car: 9.0% - 11.5% per annum
+- Excellent credit: 8.0%
+- Good credit: 9.0%
+- Average credit: 10%+
+
+Tenure Options:
+- New car: 24-84 months (7 years)
+- Used car: 24-60 months (5 years)
+- Common: 36-60 months
+
+EMI Example - Car Loan:
+Loan Amount: Rs. 8,00,000
+Tenure: 60 months (5 years)
+Interest Rate: 9.5% per annum
+Monthly EMI ≈ Rs. 16,400
+Total Interest ≈ Rs. 1,82,000
+
+Charges:
+- Processing fee: 1.5-2% of loan amount
+- Document verification: Rs. 500-1000
+- Insurance (comprehensive): Rs. 5,000-15,000 per year
+- Registration and transfer: Rs. 1,000-5,000
+- RTO charges: Rs. 500-2,000
+- Annual maintenance cost: 2-4% of vehicle value
+
+Documents Required:
+1. Identity proof (Aadhaar, PAN, Driving License)
+2. Address proof
+3. Salary slips (last 6 months)
+4. Form 16 and ITR
+5. Employment letter
+6. Bank statements (6 months)
+7. Vehicle registration proof (for used car purchase)
+8. Insurance quote
+9. Quotation from vehicle dealer
+10. Photograph
+
+Approval Process:
+Step 1: Pre-approval check - 1 day
+Step 2: Vehicle valuation - 2-3 days
+Step 3: Document verification - 2-3 days
+Step 4: Final approval - 1-2 days
+Step 5: Insurance and disbursal - 2-4 days
+Total Timeline: 8-15 days
+
+Disbursal Options:
+- Direct to dealer
+- Direct to seller
+- Via post-dated cheques
+
+Features:
+- Insurance mandatory
+- Free balance transfer
+- Car modification coverage available
+- Partial pre-payment allowed
+- Roadside assistance included
+- Warranty period available
+
+Benefits:
+- Quick disbursal
+- Flexible tenure
+- Low interest rates (for new cars)
+- Insurance included
+- Easy documentation
+- Competition between banks (better rates)
+
+Insurance Requirements:
+- Comprehensive insurance (mandatory)
+- Third-party insurance (compulsory by law)
+- Zero depreciation coverage available
+- Engine protection available
+
+Foreclosure:
+- Allowed after 12 months
+- Pre-closure charges: 1-3%
+- Vehicle lien released on full payment
+- No restrictions after 4-5 years (typically)
+
+---
+SECTION 4: EDUCATION LOANS
+[keywords: education, loan, student, studies, school, college, university]
+
+What is an Education Loan?
+A loan to finance educational expenses for higher education in India or abroad. Available to students and parents.
+
+Purpose:
+1. Tuition fees
+2. Hostel accommodation
+3. Books and study materials
+4. Computer/equipment
+5. Examination fees
+6. Travel expenses (for foreign education)
+7. Building/hostel facilities (for institutions)
+
+Eligibility:
+- Student Age: 16-35 years
+- Indian citizen
+- Pursuing higher education (10+2 and above)
+- Parental co-guarantor usually required
+- Good academic record preferred
+
+Course Eligibility:
+- Degree from recognized university
+- Professional courses (engineering, medical, law, MBA)
+- Diploma courses
+- Vocational training
+
+Loan Amount:
+- School education: Up to Rs. 10 lakh
+- College education (India): Up to Rs. 20 lakh
+- Higher education (abroad): Up to Rs. 20-30 lakh
+- Depends on course and institution
+
+Interest Rates:
+- Base rate: 7.5% - 9.5% per annum
+- Government-supported schemes: Lower rates (5-6%)
+- Excellent credit: 7.5%
+- Standard rate: 8.5%
+
+Repayment Structure:
+1. Moratorium Period:
+   - During studies: No EMI required
+   - 6 months after completion: Grace period
+   - Interest may accrue during studies
+
+2. Repayment Phase:
+   - Starts 6-12 months after course completion
+   - Tenure: 5-15 years (depending on loan amount)
+   - EMI begins from day one of repayment phase
+
+Processing Fee:
+- Nil to 1% of loan amount
+- Usually waived
+
+Documents Required:
+1. Identity proof (Student and parents)
+2. Address proof
+3. School/College admission letter
+4. Previous academic records
+5. Fee payment schedule
+6. Course details and syllabus
+7. Institution recognition certificate
+8. Parents' income proof
+9. Bank statements
+10. Photograph
+
+Approval Process:
+Step 1: Application submission - 1 day
+Step 2: Institution verification - 3-5 days
+Step 3: Document verification - 3-5 days
+Step 4: Credit assessment - 2-3 days
+Step 5: Approval - 1-2 days
+Total: 10-16 days
+
+Features:
+- No collateral for loans up to Rs. 4 lakh
+- Parental guarantee for higher amounts
+- Interest subsidy available (government schemes)
+- Flexible repayment after studies
+- Balance transfer available
+
+Government Schemes:
+1. Central Sector Scheme:
+   - Up to Rs. 20 lakh
+   - 4% interest subsidy during studies
+   - Capped interest rate 8.5%
+
+2. Pradhan Mantri Student Loan Scheme:
+   - Up to Rs. 10 lakh
+   - Interest subsidy by government
+   - Easy repayment terms
+
+Benefits:
+- Lowest interest rates
+- No security required (up to Rs. 4 lakh)
+- Flexible repayment
+- Moratorium during studies
+- Government backing
+
+Charges:
+- Processing: Usually nil
+- Pre-closure: May have penalty
+- Late payment: Rs. 500-1000
+
+EMI Example (After Completion):
+Loan: Rs. 10,00,000
+Tenure: 10 years (120 months)
+Interest: 8% per annum
+Monthly EMI ≈ Rs. 12,130
+Total Interest ≈ Rs. 4,55,600
+
+---
+SECTION 5: GOLD LOANS
+[keywords: gold, loan, jewelry, quick, short-term, instant]
+
+What is a Gold Loan?
+A short-term secured loan against gold jewelry/coins as collateral. Quick approval and disbursal. Lowest interest rates.
+
+Purpose:
+- Emergency funds
+- Medical expenses
+- Business working capital
+- Wedding expenses
+- Home renovation
+- Debt consolidation
+
+Eligibility:
+- Age: 18+ years
+- Gold ownership (any purity)
+- No credit score requirement
+- No income documentation needed
+
+Loan Amount:
+- Based on gold weight and purity
+- Market value: Rs. 4,000-6,000 per gram (approximate)
+- Loan-to-value: 70-80% of gold value
+- Example: 10 grams gold (22K) = ~Rs. 5,000 per gram = Rs. 50,000 value → ~Rs. 35,000-40,000 loan
+
+Interest Rates:
+- Lowest among all loans: 7.0% - 10.5% per annum
+- Ranges from Rs. 7,000/- at 7% for gold loan
+- Rates vary by loan amount
+- Small amounts: Slightly higher rates
+- Large amounts: Better rates
+
+Tenure:
+- Minimum: 3 months
+- Maximum: 36 months (3 years)
+- Most common: 12 months
+
+EMI Calculation:
+Loan Amount: Rs. 1,00,000
+Tenure: 12 months
+Interest Rate: 8% per annum
+Monthly EMI ≈ Rs. 8,560
+Total Interest ≈ Rs. 2,720
+
+Processing & Charges:
+- No processing fee
+- Valuation charge: Rs. 100-500 (usually free)
+- Gold storage: Rs. 100-500 per month
+- Insurance: Rs. 200-500 per month
+- Documentation: Nil
+
+Documents Required:
+- Identity proof
+- Address proof (not always mandatory)
+- Gold pledge (ornaments/coins)
+- For higher amount: PAN, Aadhaar preferred
+
+Approval Process:
+Step 1: Visit branch with gold
+Step 2: Gold valuation/testing - 10-15 minutes
+Step 3: Approval - Immediate (if weight/purity satisfactory)
+Step 4: Disbursal - Same day or next day
+Total Time: 30 minutes to 1 hour for approval
+
+Advantages:
+- Instant approval
+- No credit score check
+- Minimal documentation
+- Flexible repayment
+- Lowest interest rates
+- Can be renewed multiple times
+- No income verification
+
+Features:
+- Safe storage facility
+- Insurance included
+- Can increase/decrease EMI
+- Partial payment allowed
+- Can pay in full anytime
+- Renewal facility
+
+Gold Safety:
+- Gold kept in bank vault
+- Insurance coverage
+- Regular weighing for verification
+- Secure storage facility
+
+Repayment Options:
+1. Monthly EMI
+2. Lump sum payment anytime
+3. Partial prepayment (usually free)
+4. Full repayment: Gold released on full payment
+
+---
+SECTION 6: BUSINESS LOANS / SME LOANS
+[keywords: business, loan, SME, working capital, startup, entrepreneur]
+
+What is a Business Loan?
+A loan designed for small and medium enterprises (SMEs), startups, and established businesses. For working capital, expansion, or equipment.
+
+Purpose:
+- Working capital
+- Equipment purchase
+- Inventory financing
+- Business expansion
+- Factory/office renovation
+- Startup funding
+- Debt consolidation
+
+Eligibility:
+- Business registration: 2+ years (usually)
+- Annual turnover: Rs. 20-30 lakh minimum
+- Good credit score: 750+
+- Business tax return filed
+- No previous loan defaults
+- Age: 25-70 years
+
+Types of Business Loans:
+1. Term Loan: For fixed asset purchase
+2. Working Capital Loan: For operational needs
+3. Overdraft: Flexible credit facility
+4. Cash Credit: Against inventory/receivables
+
+Loan Amount:
+- Minimum: Rs. 1 lakh
+- Maximum: Rs. 1 crore+
+- Based on business turnover and cash flow
+
+Interest Rates:
+- Small business: 9% - 13% per annum
+- Large business: 7.5% - 10% per annum
+- Varies by turnover and business type
+- Startup rates: Slightly higher (10-14%)
+
+Tenure:
+- Working capital: 12-36 months
+- Term loan: 5-10 years
+- Overdraft: Revolving facility
+
+Processing Fee:
+- 1-3% of loan amount
+- Rs. 5,000-50,000 (fixed amount sometimes)
+- Processing time: 7-15 days
+
+Documents Required:
+1. Business registration certificate
+2. Partnership deed (if applicable)
+3. Last 2 years ITR
+4. Last 2 years Balance sheet
+5. Last 6 months Bank statements
+6. Profit and loss statement
+7. Identity and address proof
+8. Personal guarantee (usually)
+9. Collateral documents (if required)
+10. Business premises proof
+
+Approval Process:
+Step 1: Application submission - 1 day
+Step 2: Business verification - 3-5 days
+Step 3: Financial assessment - 5-7 days
+Step 4: Field visit (may be required) - 2-3 days
+Step 5: Approval - 1-2 days
+Total: 12-18 days
+
+Security/Collateral:
+- Unsecured: Up to Rs. 10-25 lakh (good credit)
+- Secured: Gold, property, inventory pledge
+- Personal guarantee: Usually required
+- Group guarantee: For group borrowings
+
+Features:
+- Flexible disbursement
+- Balance transfer available
+- Top-up facility after 12 months
+- Renewal possible
+- Easy documentation (compared to other secured loans)
+
+Benefits:
+- Competitive rates
+- Quick approval
+- Flexible tenure
+- Working capital options
+- Government schemes available (MUDRA, PMMY)
+
+Government Schemes:
+1. Pradhan Mantri Mudra Yojana (PMMY):
+   - Loans up to Rs. 10 lakh
+   - No collateral required
+   - Lower interest rates
+
+2. Trade Receivables Discounting System (TReDS):
+   - For invoice financing
+   - Quick working capital
+
+Charges:
+- Processing fee: 1-3%
+- Pre-closure: 1-2% penalty
+- Late payment: Rs. 500-2000
+- Renewal fees: Nil to Rs. 2000
+
+---
+FREQUENTLY ASKED QUESTIONS - LOANS
+
+Q: What credit score do I need for a personal loan?
+A: Minimum 650, but better approval at 750+. Excellent rates available for 800+.
+
+Q: Can I prepay my loan without penalty?
+A: Most banks allow free prepayment after 12-24 months. Some have pre-closure charges. Check with your bank.
+
+Q: How is EMI calculated?
+A: EMI = [P × R × (1+R)^n] / [(1+R)^n - 1], where P=Loan, R=Monthly rate, n=Months.
+
+Q: What is the fastest loan to get approved?
+A: Gold loans (same day), then personal loans (7-10 days), car loans (8-15 days), home loans (15-45 days).
+
+Q: Can I increase my loan amount?
+A: Yes, through top-up loans or balance transfer. Usually available after 12-24 months of regular payment.
+
+Q: What happens if I miss an EMI payment?
+A: Late payment charges of Rs. 300-1000, negative credit score impact, legal notices after repeated default.
+
+Q: Can I take multiple loans from different banks?
+A: Yes, but lenders check your total debt through CIBIL report. Debt-to-income ratio should be reasonable.
+
+Q: Is life insurance mandatory on loans?
+A: Highly recommended for large loans. Compulsory for home loans. Optional for most other loans.
+
+Q: Can I transfer my loan to another bank?
+A: Yes, balance transfer available. No-cost transfer options offered for competitive rates elsewhere.
+
+Q: What documents are essential for quick loan approval?
+A: Latest salary slips, Form 16, bank statements, identity, address, and employment proof.
+
+================================================================================
+[END OF DOCUMENT]
+================================================================================

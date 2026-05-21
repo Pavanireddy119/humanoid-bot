@@ -1,0 +1,36 @@
+Category: Conversational FAQs
+Product Name: Natural banking Q&A
+Keywords: how can I apply, minimum balance, reset password, block card, best cashback, required documents
+Intent Tags: conversational inquiry, user question, FAQ, banking support
+FAQ Type: conversational QA
+Banking Service Type: Customer Assistance
+
+Q: How can I apply for a personal loan?
+A: Apply online through the bank’s website or mobile app, upload your KYC and income documents, choose the loan amount and tenure, and complete the digital approval process.
+
+Q: What is the minimum balance for savings account?
+A: The standard savings account requires Rs. 10,000 minimum balance; salary and select digital savings accounts may have no minimum balance.
+
+Q: How do I reset my internet banking password?
+A: Use the Forgot Password link on the login page, verify with OTP, and set a new secure password.
+
+Q: How can I block my debit card?
+A: Block your debit card immediately from the mobile app under Card Services, or call customer care for instant assistance.
+
+Q: Which credit card gives best cashback?
+A: A cashback card with 3%-5% rewards on groceries, fuel, and online spending offers the best value for everyday purchases.
+
+Q: What documents are required for home loan?
+A: Home loan documents include identity proof, address proof, PAN, salary slips or ITR, bank statements, and property papers.
+
+Q: Can I open a digital savings account instantly?
+A: Yes, digital savings accounts can be opened instantly with Aadhaar-based eKYC and mobile OTP verification.
+
+Q: What is the process to link Aadhaar to my account?
+A: Enter your Aadhaar number in netbanking or mobile app and complete OTP verification tied to your Aadhaar-linked mobile number.
+
+Q: How long does a failed transaction refund take?
+A: Instant payment refunds usually process within a few hours; NEFT or RTGS reversals may take up to 1-2 business days.
+
+Q: Can I use my credit card overseas?
+A: Yes, international usage is supported; notify the bank before travel and check foreign transaction fees.

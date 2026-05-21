@@ -1,0 +1,236 @@
+Category: Banking Products
+Product Name: Savings accounts
+Keywords: savings account, minimum balance, interest rate, account opening, digital savings, SB account, online banking
+Intent Tags: savings, account eligibility, maintain minimum balance, digital onboarding
+FAQ Type: product info
+Banking Service Type: Deposit Account
+
+Eligibility:
+- Resident individuals aged 18+ (minor accounts available with guardian)
+- Proof of identity and address required
+- Single and joint accounts accepted
+
+Features:
+- Competitive interest rate on daily balances
+- Free mobile and internet banking
+- Instant debit card issuance
+- Zero balance variant for eligible customers
+
+Benefits:
+- Easy access to funds
+- Monthly interest credit
+- Automated bill payments and sweep facility
+- Relationship pricing for linked products
+
+Minimum balance:
+- Standard savings account: Rs. 10,000
+- Salary accounts: Nil
+- Basic savings / digital savings: Nil to Rs. 5,000 depending on plan
+
+Interest rates:
+- Regular savings: 3.50% p.a.
+- Senior citizen savings: 4.00% p.a.
+- Digital savings account: 3.75% p.a.
+
+Required documents:
+- Proof of identity: Aadhaar, PAN, passport, voter ID, driving license
+- Proof of address: Aadhaar, utility bill, rent agreement, passport
+- Recent passport photo
+- PAN card or Form 60/61
+
+Charges and fees:
+- Non-maintenance fee: Rs. 500 per month if minimum balance not met
+- Debit card annual fee: Rs. 250 after first year
+- ECS bounce charge: Rs. 150
+- Cheque book issuance: free for first 20 leaves, then Rs. 25 per leaf block
+
+Account opening process:
+1. Visit online banking portal or mobile app.
+2. Select Savings Account product and complete KYC.
+3. Upload documents, verify mobile OTP, sign digitally.
+4. Receive account number, debit card, and netbanking credentials.
+
+FAQs:
+Q: What is the minimum balance for a savings account?
+A: The standard savings account minimum balance is Rs. 10,000; salary and digital savings accounts may have nil balance requirements.
+
+Q: Can I open a savings account online?
+A: Yes, you can open a savings account online with digital KYC and e-sign on the bank app.
+
+Q: Are savings account withdrawals free?
+A: Most savings accounts include unlimited ATM withdrawals and free cheque book issuance for the first set of leaves.
+
+Synonyms: retail savings, SB account, basic deposit account
+
+Category: Banking Products
+Product Name: Current accounts
+Keywords: current account, business banking, overdraft, commercial account, working capital
+Intent Tags: business banking, daily payments, merchant account, overdraft
+FAQ Type: product info
+Banking Service Type: Deposit Account
+
+Eligibility:
+- Businesses, professionals, proprietors, partnerships, LLPs, companies
+- Minimum one year of business activity for some plans
+- Valid business proof and PAN required
+
+Features:
+- Unlimited deposits and withdrawals
+- High transaction limits and bulk payment modes
+- Cash management and merchant onboarding support
+- Overdraft and trade finance linkage
+
+Benefits:
+- Manage business cash flow efficiently
+- Receive payments from customers and vendors
+- Execute salary payroll and vendor payments
+- Access digital invoicing and GST reconciliation
+
+Minimum balance:
+- Minimum average quarterly balance: Rs. 25,000 to Rs. 1,00,000 depending on segment
+- Premium business accounts may offer waived minimum balance
+
+Interest rates:
+- Current accounts typically do not earn interest
+- Linked cash credit or overdraft may carry interest at 10.5% to 14.5% p.a.
+
+Required documents:
+- Business constitution document (PAN, GSTIN, registration certificate)
+- Proof of business address and identity of authorized signatories
+- Partnership deed, MOA/AOA, board resolution as applicable
+- Latest audited financials or income proof
+
+Charges and fees:
+- Account maintenance fee: monthly or quarterly basis
+- Transaction charge on cash deposits above free threshold
+- Cheque book or demand draft charges
+- Annual locker and cash management fees as applicable
+
+Account opening process:
+1. Choose the appropriate business current account plan.
+2. Submit business proof and KYC for signatories.
+3. Complete account agreement and e-sign documentation.
+4. Activate online banking and merchant payment services.
+
+FAQs:
+Q: Does a current account earn interest?
+A: Current accounts are transactional and generally do not earn interest.
+
+Q: Can I open a current account without GST?
+A: You can open with valid business proof and PAN; GST may be required for certain business segments.
+
+Synonyms: commercial account, business account, corporate current account
+
+Category: Banking Products
+Product Name: Salary accounts
+Keywords: salary account, payroll account, employee banking, salary credit
+Intent Tags: salary, payroll, employee benefits, zero minimum balance
+FAQ Type: product info
+Banking Service Type: Deposit Account
+
+Eligibility:
+- Salaried employees of corporate and registered employers
+- Employer partnership or salary arrangement with the bank
+- Valid employment proof and salary verification
+
+Features:
+- Nil minimum balance requirement
+- Salary credit and instant transfers
+- Personalized debit card and credit offers
+- Access to personal loans and investments
+
+Benefits:
+- No balance maintenance charges
+- Free demand drafts and cheque books
+- Preferential rates on loans and deposits
+- Dedicated salary account customer support
+
+Minimum balance:
+- Nil minimum balance for salary accounts
+- May require employer salary credit confirmation
+
+Interest rates:
+- Same as savings account rate: 3.50% p.a.
+
+Required documents:
+- Employer declaration or salary authorization form
+- ID proof and address proof
+- Recent passport photograph
+- PAN card or Form 60/61
+
+Charges and fees:
+- No minimum balance penalty
+- Standard charges on additional services like locker, foreign exchange
+
+Account opening process:
+1. Employer submits salary account request to bank.
+2. Employee completes account opening form and KYC.
+3. Bank verifies employment and activates salary credit facility.
+
+FAQs:
+Q: Can I get a salary account with zero balance?
+A: Yes, salary accounts are designed with nil minimum balance.
+
+Q: Are salary accounts eligible for personal loans?
+A: Yes, salaried customers often receive faster loan approvals and preferential rates.
+
+Synonyms: payroll account, employer account, zero balance salary account
+
+Category: Banking Products
+Product Name: Fixed deposits
+Keywords: fixed deposit, term deposit, FD, interest payout, premature withdrawal
+Intent Tags: safe investment, fixed return, short-term savings, long-term planning
+FAQ Type: product info
+Banking Service Type: Investment Product
+
+Eligibility:
+- Resident individuals, HUF, trusts, corporates, NRIs
+- Any age group; senior citizen plans available
+
+Features:
+- Guaranteed fixed interest for the tenor
+- Tenure options from 7 days to 10 years
+- Flexible interest payout modes (monthly, quarterly, annual, cumulative)
+- Auto-renewal and sweep-in facility
+
+Benefits:
+- Predictable returns and capital preservation
+- Higher rates for senior citizens and long tenures
+- Tax-saving FDs available under Section 80C
+- Easy claim settlement at maturity
+
+Minimum balance:
+- Minimum deposit: Rs. 1,000
+- Higher deposit slabs may qualify for enhanced rates
+
+Interest rates:
+- 7 days to 45 days: 4.00% p.a.
+- 46 days to 179 days: 4.25% p.a.
+- 180 days to 1 year: 5.00% p.a.
+- 1 year to 5 years: 5.50% p.a.
+- Senior citizen add-on: +0.50% p.a.
+
+Required documents:
+- Proof of identity and address
+- PAN card or Form 60/61
+- KYC documents of the depositor
+
+Charges and fees:
+- No account opening fee
+- Premature withdrawal penalty: 1%-2% of interest earned
+- Nomination and nomination change free
+
+Account opening process:
+1. Select FD tenor and amount online or at branch.
+2. Provide KYC and PAN details.
+3. Choose payout frequency and nominee details.
+4. Confirm investment and receive receipt.
+
+FAQs:
+Q: Can I withdraw an FD before maturity?
+A: Yes, premature withdrawal is allowed with a penalty of 1%-2% on interest.
+
+Q: Do FDs pay interest quarterly?
+A: Yes, you can choose quarterly, annual, or cumulative payout options.
+
+Synonyms: term deposit, fixed deposit account, FD investment

@@ -1,0 +1,25 @@
+NexGen Bank - Frequently Asked Questions
+
+ACCOUNT MANAGEMENT:
+Q: How do I open a savings account? A: You can open a savings account online through our mobile app or website. You'll need identity verification (Aadhar, PAN, Passport), address proof, and mobile OTP verification. The process takes 5-10 minutes.
+
+Q: What are the minimum balance requirements? A: Savings accounts require a minimum balance of Rs. 10,000. Failure to maintain this may result in a penalty of Rs. 500 per month.
+
+Q: How can I update my profile information? A: Log in to your digital banking portal, go to Profile Settings, and update your address, phone number, or email. Changes take effect immediately.
+
+DIGITAL BANKING & SECURITY:
+Q: Is digital banking available 24/7? A: Yes, our digital banking services are available 24/7 for transfers, bill payments, card management, and account statements.
+
+Q: What should I do if my account seems compromised? A: Immediately lock your account through the mobile app or call our 24/7 support line. Never share your OTP, card PIN, CVV, or password with anyone.
+
+Q: How do I enable transaction alerts? A: Go to Notifications in settings and enable SMS/push alerts for all transactions. This helps you monitor suspicious activity.
+
+TRANSACTIONS & TRANSFERS:
+Q: How long do bank transfers take? A: NEFT transfers take 30 minutes to 2 hours during working hours. RTGS transfers are processed within 30 minutes. IMPS is instant.
+
+Q: What are the transfer limits? A: Daily NEFT limit is Rs. 10 lakhs. RTGS limit is Rs. 50 lakhs per transaction. IMPS limit is Rs. 5 lakhs per transaction.
+
+FRAUD & DISPUTE:
+Q: I see a transaction I didn't make. What should I do? A: Report it immediately through the mobile app or by calling support. The bank will freeze the transaction channel and investigate. You may be eligible for reversal within 45 days.
+
+Q: What's the bank's fraud liability policy? A: If fraud is established due to the bank's negligence, the bank bears full liability. If negligence is on your part (shared password, PIN), liability is shared.
