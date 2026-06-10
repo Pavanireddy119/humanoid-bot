@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Banking Engagement Bot with RAG - Presentation</title>
+    <style>
+        :root {
+            --navy: #12395f;
+            --blue: #2563eb;
+            --cyan: #0ea5e9;  
+            --green: #16a34a;
+            --ink: #172033;
+            --muted: #5e6b7f;
+            --line: #d9e3ef;
+            --paper: #f7fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+        }
+
+        .deck {
+            scroll-snap-type: y mandatory;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .slide {
+            min-height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            border-bottom: 1px solid var(--line);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.9)),
+                radial-gradient(circle at 20% 20%, rgba(14,165,233,0.18), transparent 28%),
+                radial-gradient(circle at 85% 80%, rgba(22,163,74,0.12), transparent 30%);
+        }
+
+        .slide-inner {
+            width: min(1120px, 100%);
+        }
+
+        .cover {
+            background:
+                linear-gradient(135deg, rgba(18,57,95,0.96), rgba(37,99,235,0.88)),
+                url("frontend/assets/bank_hero_bg.png") center / cover;
+            color: var(--white);
+        }
+
+        .cover .slide-inner {
+            display: grid;
+            gap: 28px;
+        }
+
+        .label {
+            display: inline-flex;
+            width: fit-content;
+            padding: 8px 14px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 999px;
+            font-size: 14px;
+            letter-spacing: 0;
+            color: inherit;
+            background: rgba(255,255,255,0.12);
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+            letter-spacing: 0;
+        }
+
+        h1 {
+            font-size: clamp(44px, 7vw, 78px);
+            line-height: 1.04;
+            max-width: 900px;
+        }
+
+        h2 {
+            font-size: clamp(34px, 5vw, 54px);
+            line-height: 1.1;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+
+        h3 {
+            font-size: 22px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .cover h2 {
+            color: rgba(255,255,255,0.86);
+            font-size: clamp(22px, 3vw, 32px);
+            max-width: 900px;
+            font-weight: 500;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.55;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .cover p {
+            color: rgba(255,255,255,0.9);
+            max-width: 820px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 24px;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 12px 28px rgba(18,57,95,0.08);
+        }
+
+        .card p, li {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        ul, ol {
+            margin: 14px 0 0;
+            padding-left: 22px;
+            color: var(--muted);
+        }
+
+        li + li {
+            margin-top: 10px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .pill {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: #eaf3ff;
+            color: var(--navy);
+            font-weight: 700;
+            border: 1px solid #c8ddf7;
+        }
+
+        .architecture {
+            display: grid;
+            gap: 14px;
+            margin-top: 26px;
+        }
+
+        .layer {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .layer-title {
+            padding: 18px;
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 8px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .layer-body {
+            padding: 18px;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .workflow {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .step {
+            min-height: 150px;
+            padding: 18px;
+            border-radius: 8px;
+            background: var(--white);
+            border: 1px solid var(--line);
+            position: relative;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--blue);
+            color: var(--white);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .step p {
+            font-size: 16px;
+        }
+
+        .metric-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 26px;
+        }
+
+        .metric {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 8px;
+            padding: 22px;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .metric span {
+            color: rgba(255,255,255,0.82);
+            line-height: 1.4;
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            font-size: 16px;
+            color: var(--muted);
+        }
+
+        .nav {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 20;
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav button {
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            background: var(--navy);
+            color: var(--white);
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .adya-assistant {
+            position: fixed;
+            right: 24px;
+            bottom: 86px;
+            z-index: 50;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #13233a;
+        }
+
+        .adya-launcher {
+            width: 76px;
+            height: 76px;
+            border: 0;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            display: grid;
+            place-items: center;
+            color: var(--white);
+            background:
+                linear-gradient(145deg, #f8fbff 0%, #dbeafe 38%, #2563eb 100%);
+            box-shadow: 0 20px 48px rgba(18,57,95,0.28), 0 0 0 8px rgba(37,99,235,0.1);
+            animation: adyaFloat 4s ease-in-out infinite;
+        }
+
+        .adya-launcher::before {
+            content: "";
+            position: absolute;
+            inset: 11px 15px 22px;
+            border-radius: 48% 48% 42% 42%;
+            background:
+                radial-gradient(circle at 35% 42%, #12395f 0 4px, transparent 5px),
+                radial-gradient(circle at 65% 42%, #12395f 0 4px, transparent 5px),
+                linear-gradient(180deg, #ffffff, #cfe4ff);
+            box-shadow: inset 0 -8px 16px rgba(37,99,235,0.16);
+        }
+
+        .adya-launcher::after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 10px;
+            top: 46px;
+            left: 27px;
+            border-bottom: 3px solid #12395f;
+            border-radius: 0 0 18px 18px;
+        }
+
+        .adya-badge {
+            position: absolute;
+            top: -4px;
+            right: -2px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #16a34a;
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            border: 3px solid var(--white);
+        }
+
+        .adya-nudge {
+            position: absolute;
+            right: 90px;
+            bottom: 8px;
+            width: min(330px, calc(100vw - 130px));
+            padding: 16px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.88);
+            border: 1px solid rgba(200,221,247,0.95);
+            box-shadow: 0 22px 52px rgba(18,57,95,0.2);
+            backdrop-filter: blur(18px);
+            transform: translateY(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: 260ms ease;
+        }
+
+        .adya-nudge.is-visible {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .adya-nudge strong {
+            display: block;
+            color: var(--navy);
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .adya-nudge p {
+            font-size: 14px;
+            line-height: 1.35;
+            color: #415269;
+        }
+
+        .adya-nudge-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .adya-nudge-actions button,
+        .adya-chip,
+        .adya-send {
+            border: 0;
+            cursor: pointer;
+            font-weight: 700;
+            border-radius: 8px;
+        }
+
+        .adya-primary {
+            padding: 9px 12px;
+            color: var(--white);
+            background: var(--blue);
+        }
+
+        .adya-secondary {
+            padding: 9px 12px;
+            color: var(--navy);
+            background: #eaf3ff;
+        }
+
+        .adya-panel {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 360px;
+            height: 520px;
+            max-width: calc(100vw - 32px);
+            max-height: calc(100vh - 110px);
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            overflow: hidden;
+            border-radius: 22px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.94), rgba(240,247,255,0.9)),
+                linear-gradient(135deg, rgba(37,99,235,0.16), rgba(14,165,233,0.12));
+            border: 1px solid rgba(200,221,247,0.95);
+            box-shadow: 0 32px 80px rgba(18,57,95,0.32);
+            backdrop-filter: blur(22px);
+            transform: translateY(22px) scale(0.96);
+            transform-origin: bottom right;
+            opacity: 0;
+            pointer-events: none;
+            transition: 260ms ease;
+        }
+
+        .adya-assistant.is-open .adya-panel {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .adya-assistant.is-open .adya-launcher,
+        .adya-assistant.is-open .adya-nudge {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .adya-header {
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #12395f, #2563eb);
+            color: var(--white);
+        }
+
+        .adya-identity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .adya-face {
+            width: 44px;
+            height: 44px;
+            flex: 0 0 auto;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 36% 42%, #12395f 0 3px, transparent 4px),
+                radial-gradient(circle at 64% 42%, #12395f 0 3px, transparent 4px),
+                linear-gradient(180deg, #ffffff, #dbeafe);
+            box-shadow: inset 0 -7px 14px rgba(37,99,235,0.18), 0 0 0 4px rgba(255,255,255,0.14);
+        }
+
+        .adya-title {
+            min-width: 0;
+        }
+
+        .adya-title strong {
+            display: block;
+            font-size: 16px;
+        }
+
+        .adya-title span {
+            display: block;
+            margin-top: 3px;
+            color: rgba(255,255,255,0.78);
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .adya-close {
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.14);
+            color: var(--white);
+            cursor: pointer;
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .adya-messages {
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .adya-message {
+            width: fit-content;
+            max-width: 88%;
+            padding: 11px 13px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.42;
+            box-shadow: 0 8px 20px rgba(18,57,95,0.08);
+        }
+
+        .adya-message.bot {
+            align-self: flex-start;
+            color: #1a2b44;
+            background: rgba(255,255,255,0.94);
+            border-bottom-left-radius: 6px;
+            border: 1px solid rgba(217,227,239,0.9);
+        }
+
+        .adya-message.user {
+            align-self: flex-end;
+            color: var(--white);
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            border-bottom-right-radius: 6px;
+        }
+
+        .adya-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 16px 12px;
+        }
+
+        .adya-chip {
+            padding: 8px 10px;
+            color: var(--navy);
+            background: #eaf3ff;
+            border: 1px solid #c8ddf7;
+            font-size: 12px;
+        }
+
+        .adya-composer {
+            padding: 13px;
+            display: grid;
+            grid-template-columns: 1fr 44px;
+            gap: 9px;
+            border-top: 1px solid rgba(217,227,239,0.9);
+            background: rgba(255,255,255,0.64);
+        }
+
+        .adya-composer input {
+            min-width: 0;
+            height: 44px;
+            border: 1px solid #c8ddf7;
+            border-radius: 8px;
+            padding: 0 12px;
+            color: var(--ink);
+            background: rgba(255,255,255,0.92);
+            outline: none;
+        }
+
+        .adya-composer input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.14);
+        }
+
+        .adya-send {
+            width: 44px;
+            height: 44px;
+            color: var(--white);
+            background: var(--blue);
+            font-size: 18px;
+        }
+
+        .adya-typing {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .adya-typing span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #7a8aa0;
+            animation: adyaTyping 1s infinite ease-in-out;
+        }
+
+        .adya-typing span:nth-child(2) {
+            animation-delay: 0.14s;
+        }
+
+        .adya-typing span:nth-child(3) {
+            animation-delay: 0.28s;
+        }
+
+        @keyframes adyaFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes adyaTyping {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+            40% { transform: translateY(-4px); opacity: 1; }
+        }
+
+        @media (max-width: 900px) {
+            .slide {
+                padding: 28px;
+            }
+
+            .grid,
+            .grid-3,
+            .workflow,
+            .metric-row {
+                grid-template-columns: 1fr;
+            }
+
+            .layer {
+                grid-template-columns: 1fr;
+            }
+
+            .adya-assistant {
+                right: 14px;
+                bottom: 76px;
+            }
+
+            .adya-panel {
+                width: calc(100vw - 28px);
+                height: min(520px, calc(100vh - 96px));
+            }
+
+            .adya-nudge {
+                right: 0;
+                bottom: 88px;
+                width: calc(100vw - 28px);
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .deck {
+                height: auto;
+                overflow: visible;
+            }
+
+            .slide {
+                min-height: 100vh;
+                break-after: page;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .adya-assistant {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="deck" id="deck">
+        <section class="slide cover">
+            <div class="slide-inner">
+                <span class="label">Project Presentation</span>
+                <h1>AI Banking Engagement Bot with RAG</h1>
+                <h2>Enterprise-style digital banking assistant for proactive engagement, secure conversations, and document-grounded answers.</h2>
+                <p>Built using HTML, CSS, JavaScript, FastAPI, SQLite, LangGraph-style agents, OpenRouter, and Retrieval-Augmented Generation.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-inner">
+                <h2>Problem Statement</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Customer Challenge</h3>
+                        <ul>
+                            <li>Banking users often leave product pages without understanding eligibility, rates, documents, or next steps.</li>
+                            <li>Static FAQs are difficult to search during urgent banking tasks.</li>
+                            <li>Users need instant, safe, and context-aware support while browsing loans, cards, investments, and account pages.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Banking Challenge</h3>
+                        <ul>
+                            <li>Manual support teams cannot respond instantly to every website visitor.</li>
+                            <li>Incorrect AI answers can create compliance and trust risks.</li>
+                            <li>Product interest and drop-off behavior must be captured before the user exits.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-inner">
+                <h2>Proposed Solution</h2>
+                <p>The project provides an AI-powered banking assistant that tracks user behavior, triggers timely support, retrieves relevant banking knowledge, and answers only from verified documents.</p>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h3>RAG Chatbot</h3>
+                        <p>Answers banking questions using retrieved FAQs, policies, product details, and knowledge-base documents.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Proactive Popup</h3>
+                        <p>Detects hover, scrolling, inactivity, page intent, and exit signals to offer help at the right moment.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Secure Banking Guardrails</h3>
+                        <p>Blocks sensitive data sharing, avoids hallucinated rates or policies, and escalates when information is missing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-inner">
+                <h2>System Architecture</h2>
+                <div class="architecture">
+                    <div class="layer">
+                        <div class="layer-title">Frontend Layer</div>
+                        <div class="layer-body">Responsive banking website, ADYA assistant UI, hover popups, chat panel, voice input, local chat history, and user activity tracking.</div>
+                    </div>
+                    <div class="layer">
+                        <div class="layer-title">API Layer</div>
+                        <div class="layer-body">FastAPI endpoints for chat, tracking, popup triggers, recommendations, RAG search, lead capture, health checks, and admin views.</div>
+                    </div>
+                    <div class="layer">
+                        <div class="layer-title">Agent Layer</div>
+                        <div class="layer-body">Behavior Agent, Intent Agent, Sentiment Agent, RAG Retrieval Agent, Recommendation Agent, Decision Agent, and Conversation Agent.</div>
+                    </div>
+                    <div class="layer">
+                        <div class="layer-title">Knowledge Layer</div>
+                        <div class="layer-body">Banking documents stored in the documents folder, indexed through ChromaDB when available and lexical/BM25-style fallback search.</div>
+                    </div>
+                    <div class="layer">
+                        <div class="layer-title">Data Layer</div>
+                        <div class="layer-body">SQLite database for users, chats, activity logs, recommendations, and leads.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-inner">
+                <h2>Workflow</h2>
+                <div class="workflow">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>User Visits</h3>
+                        <p>User opens banking pages such as loans, cards, investments, or accounts.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Behavior Tracking</h3>
+                        <p>Frontend tracks hover, scroll, time spent, repeated visits, exit intent, and form abandonment.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Decision Agent</h3>
+                        <p>The backend decides whether to show proactive help based on behavior and page intent.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>RAG Retrieval</h3>
+                        <p>The assistant retrieves relevant banking knowledge from approved documents.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <h3>Safe Response</h3>
+                        <p>The chatbot gives a structured answer, recommends next steps, or escalates if data is unavailable.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-inner">
+                <h2>Key Features</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Customer Experience</h3>
+                        <ul>
+                            <li>Modern ADYA banking assistant widget</li>
+                            <li>Context-aware product help for loans, cards, investments, and accounts</li>
+                            <li>Greeting, follow-up memory, and affirmative reply handling</li>
+                            <li>Helpful and not-helpful feedback actions</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Banking Intelligence</h3>
+                        <ul>
+                            <li>RAG search over bank documents and FAQs</li>
+                            <li>Intent detection and product recommendations</li>
+                            <li>Fraud, card loss, loan, EMI, document, and account support</li>
+                            <li>Secure fallback when exact information is unavailable</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-inner">
+                <h2>Technology Stack</h2>
+                <div class="pill-row">
+                    <span class="pill">HTML5</span>
+                    <span class="pill">CSS3</span>
+                    <span class="pill">JavaScript</span>
+                    <span class="pill">FastAPI</span>
+                    <span class="pill">SQLite</span>
+                    <span class="pill">SQLAlchemy</span>
+                    <span class="pill">LangGraph-style Workflow</span>
+                    <span class="pill">OpenRouter LLM</span>
+                    <span class="pill">RAG</span>
+                    <span class="pill">ChromaDB</span>
+                    <span class="pill">BM25-style Search</span>
+                </div>
+                <div class="metric-row">
+                    <div class="metric">
+                        <strong>7</strong>
+                        <span>Agent stages in the conversation workflow</span>
+                    </div>
+                    <div class="metric">
+                        <strong>15+</strong>
+                        <span>Backend API routes for chat, tracking, RAG, and leads</span>
+                    </div>
+                    <div class="metric">
+                        <strong>24/7</strong>
+                        <span>Digital assistant availability for user guidance</span>
+                    </div>
+                    <div class="metric">
+                        <strong>RAG</strong>
+                        <span>Grounded responses from bank knowledge documents</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-inner">
+                <h2>Security and Compliance</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Privacy Guardrails</h3>
+                        <ul>
+                            <li>Never asks for OTP, CVV, ATM PIN, passwords, or full account numbers.</li>
+                            <li>Warns users not to share confidential banking information.</li>
+                            <li>Does not expose backend prompts, APIs, database details, or internal architecture to users.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Answer Guardrails</h3>
+                        <ul>
+                            <li>Answers only from retrieved banking knowledge.</li>
+                            <li>Does not invent interest rates, fees, policies, or eligibility rules.</li>
+                            <li>Escalates to customer support or branch when exact information is missing.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="slide-inner">
+                <h2>Expected Outcome</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>For Customers</h3>
+                        <ul>
+                            <li>Fast answers to banking product questions.</li>
+                            <li>Clear guidance for loans, cards, deposits, accounts, fraud, and support.</li>
+                            <li>Reduced confusion during product comparison and application journeys.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>For the Bank</h3>
+                        <ul>
+                            <li>Lower website drop-offs through timely proactive engagement.</li>
+                            <li>Better lead capture from high-intent visitors.</li>
+                            <li>More consistent and compliant digital support experience.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="footer-note">Conclusion: The AI Banking Engagement Bot with RAG combines proactive user engagement with document-grounded banking support to create a safer, faster, and more helpful digital banking experience.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="nav">
+        <button type="button" onclick="previousSlide()">Prev</button>
+        <button type="button" onclick="nextSlide()">Next</button>
+    </div>
+
+    <aside class="adya-assistant" id="adyaAssistant" aria-live="polite">
+        <div class="adya-nudge" id="adyaNudge">
+            <strong id="adyaNudgeTitle">Hi, I am ADYA</strong>
+            <p id="adyaNudgeText">Need help understanding our banking services?</p>
+            <div class="adya-nudge-actions">
+                <button type="button" class="adya-primary" id="adyaNudgeOpen">Ask ADYA</button>
+                <button type="button" class="adya-secondary" id="adyaNudgeClose">Close</button>
+            </div>
+        </div>
+
+        <button type="button" class="adya-launcher" id="adyaLauncher" aria-label="Open ADYA Banking Assistant">
+            <span class="adya-badge" id="adyaBadge">1</span>
+        </button>
+
+        <section class="adya-panel" aria-label="ADYA Banking Assistant chat">
+            <div class="adya-header">
+                <div class="adya-identity">
+                    <div class="adya-face" aria-hidden="true"></div>
+                    <div class="adya-title">
+                        <strong>ADYA Banking Assistant</strong>
+                        <span id="adyaStatus">Premium digital relationship manager</span>
+                    </div>
+                </div>
+                <button type="button" class="adya-close" id="adyaClose" aria-label="Close ADYA Banking Assistant">x</button>
+            </div>
+            <div class="adya-messages" id="adyaMessages"></div>
+            <div class="adya-suggestions" id="adyaSuggestions"></div>
+            <form class="adya-composer" id="adyaForm">
+                <input id="adyaInput" type="text" autocomplete="off" placeholder="Ask about loans, cards, EMI, savings..." aria-label="Message ADYA">
+                <button type="submit" class="adya-send" aria-label="Send message">&gt;</button>
+            </form>
+        </section>
+    </aside>
+
+    <script>
+        const slides = Array.from(document.querySelectorAll(".slide"));
+        const deck = document.getElementById("deck");
+
+        function currentSlideIndex() {
+            const top = deck.scrollTop;
+            let index = 0;
+            slides.forEach((slide, slideIndex) => {
+                if (slide.offsetTop <= top + 10) {
+                    index = slideIndex;
+                }
+            });
+            return index;
+        }
+
+        function goToSlide(index) {
+            const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
+            target.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlideIndex() + 1);
+        }
+
+        function previousSlide() {
+            goToSlide(currentSlideIndex() - 1);
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowDown" || event.key === "ArrowRight" || event.key === "PageDown") {
+                event.preventDefault();
+                nextSlide();
+            }
+            if (event.key === "ArrowUp" || event.key === "ArrowLeft" || event.key === "PageUp") {
+                event.preventDefault();
+                previousSlide();
+            }
+        });
+
+        const adyaAssistant = document.getElementById("adyaAssistant");
+        const adyaLauncher = document.getElementById("adyaLauncher");
+        const adyaClose = document.getElementById("adyaClose");
+        const adyaNudge = document.getElementById("adyaNudge");
+        const adyaNudgeTitle = document.getElementById("adyaNudgeTitle");
+        const adyaNudgeText = document.getElementById("adyaNudgeText");
+        const adyaNudgeOpen = document.getElementById("adyaNudgeOpen");
+        const adyaNudgeClose = document.getElementById("adyaNudgeClose");
+        const adyaBadge = document.getElementById("adyaBadge");
+        const adyaMessages = document.getElementById("adyaMessages");
+        const adyaSuggestions = document.getElementById("adyaSuggestions");
+        const adyaForm = document.getElementById("adyaForm");
+        const adyaInput = document.getElementById("adyaInput");
+        const adyaStatus = document.getElementById("adyaStatus");
+
+        const adyaState = {
+            lastActivity: Date.now(),
+            lastMouseY: window.innerHeight,
+            lastMouseTime: Date.now(),
+            upwardMoves: 0,
+            scrollEvents: [],
+            clickEvents: [],
+            hoveredMenuCount: 0,
+            slideVisits: {},
+            activeSlide: 0,
+            nudgesShown: new Set(),
+            lastNudgeAt: 0,
+            memory: {
+                product: "",
+                intent: "",
+                userSignals: []
+            }
+        };
+
+        const bankingContexts = [
+            {
+                keys: ["loan", "emi", "eligibility"],
+                product: "loans",
+                suggestions: ["Calculate EMI", "Check eligibility", "Compare loan options"],
+                proactive: "Looking for a loan? I can help calculate EMI, eligibility, and suitable interest-rate options."
+            },
+            {
+                keys: ["card", "cashback", "travel", "reward"],
+                product: "credit cards",
+                suggestions: ["Best travel card", "Cashback card", "Premium card benefits"],
+                proactive: "I can recommend the best cashback or travel card based on your spending style."
+            },
+            {
+                keys: ["investment", "sip", "wealth", "goal"],
+                product: "investments",
+                suggestions: ["SIP ideas", "Goal planning", "Risk profile"],
+                proactive: "Need help choosing investment options based on your financial goals?"
+            },
+            {
+                keys: ["saving", "account", "deposit", "interest"],
+                product: "savings accounts",
+                suggestions: ["Compare accounts", "Savings benefits", "Open account steps"],
+                proactive: "I can help compare savings account benefits, fees, and interest features."
+            }
+        ];
+
+        function markAdyaActivity(signal) {
+            adyaState.lastActivity = Date.now();
+            if (signal) {
+                adyaState.memory.userSignals.push(signal);
+                adyaState.memory.userSignals = adyaState.memory.userSignals.slice(-8);
+            }
+        }
+
+        function currentSlideText() {
+            const slide = slides[currentSlideIndex()];
+            return slide ? slide.innerText.toLowerCase() : "";
+        }
+
+        function getCurrentBankingContext() {
+            const text = currentSlideText();
+            return bankingContexts.find((context) => context.keys.some((key) => text.includes(key))) || bankingContexts[0];
+        }
+
+        function setSuggestions(items) {
+            adyaSuggestions.innerHTML = "";
+            items.slice(0, 4).forEach((item) => {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "adya-chip";
+                chip.textContent = item;
+                chip.addEventListener("click", () => handleUserMessage(item));
+                adyaSuggestions.appendChild(chip);
+            });
+        }
+
+        function appendMessage(role, text) {
+            const message = document.createElement("div");
+            message.className = `adya-message ${role}`;
+            message.textContent = text;
+            adyaMessages.appendChild(message);
+            adyaMessages.scrollTop = adyaMessages.scrollHeight;
+        }
+
+        function showTyping(callback) {
+            const typing = document.createElement("div");
+            typing.className = "adya-message bot";
+            typing.innerHTML = '<span class="adya-typing"><span></span><span></span><span></span></span>';
+            adyaMessages.appendChild(typing);
+            adyaMessages.scrollTop = adyaMessages.scrollHeight;
+            window.setTimeout(() => {
+                typing.remove();
+                callback();
+            }, 760);
+        }
+
+        function openAdya() {
+            adyaAssistant.classList.add("is-open");
+            adyaNudge.classList.remove("is-visible");
+            adyaBadge.textContent = "1";
+            window.setTimeout(() => adyaInput.focus(), 180);
+        }
+
+        function closeAdya() {
+            adyaAssistant.classList.remove("is-open");
+        }
+
+        function showNudge(id, title, text, suggestions) {
+            const now = Date.now();
+            if (adyaAssistant.classList.contains("is-open")) return;
+            if (adyaState.nudgesShown.has(id) || now - adyaState.lastNudgeAt < 9000) return;
+            adyaState.nudgesShown.add(id);
+            adyaState.lastNudgeAt = now;
+            adyaNudgeTitle.textContent = title;
+            adyaNudgeText.textContent = text;
+            adyaNudge.classList.add("is-visible");
+            adyaBadge.textContent = String(Math.min(9, adyaState.nudgesShown.size));
+            if (suggestions) setSuggestions(suggestions);
+        }
+
+        function detectIntent(text) {
+            const input = text.toLowerCase();
+            if (input.includes("travel") || input.includes("lounge") || input.includes("air")) return "travel_card";
+            if (input.includes("loan") || input.includes("emi") || input.includes("vehicle") || input.includes("home")) return "loan";
+            if (input.includes("card") || input.includes("cashback") || input.includes("reward")) return "card";
+            if (input.includes("invest") || input.includes("sip") || input.includes("wealth")) return "investment";
+            if (input.includes("saving") || input.includes("account") || input.includes("deposit")) return "savings";
+            if (input.includes("lost") || input.includes("fraud") || input.includes("block")) return "urgent_support";
+            return "general";
+        }
+
+        function buildAdyaReply(text) {
+            const intent = detectIntent(text);
+            adyaState.memory.intent = intent;
+
+            const replies = {
+                travel_card: {
+                    product: "premium travel credit cards",
+                    text: "In that case, I would shortlist travel reward cards with lounge access, air-mile conversion, low forex markup, and concierge benefits. May I compare domestic travel, international travel, and premium lifestyle options for you?",
+                    chips: ["International travel", "Lounge access", "Low forex markup"]
+                },
+                loan: {
+                    product: "loans",
+                    text: "Sure. May I know whether you are looking for a home loan, personal loan, or vehicle loan? I can then estimate EMI, explain eligibility, and suggest documents to keep ready.",
+                    chips: ["Home loan", "Personal loan", "Vehicle loan", "Calculate EMI"]
+                },
+                card: {
+                    product: "credit cards",
+                    text: "I can help you choose a card based on spending behavior. For most customers, the best match depends on grocery, fuel, online shopping, travel, and annual fee preference.",
+                    chips: ["Cashback card", "Travel card", "Premium card"]
+                },
+                investment: {P
+                    product: "investments",
+                    text: "For investments, I would first understand your goal, time horizon, and risk comfort. Then I can suggest SIP, fixed-income, or balanced options for a cleaner plan.",
+                    chips: ["Start SIP", "Goal planning", "Low risk options"]
+                },
+                savings: {
+                    product: "savings accounts",
+                    text: "I can compare savings accounts by interest features, minimum balance, debit-card benefits, digital banking access, and fee waivers.",
+                    chips: ["Compare accounts", "Interest benefits", "Open account"]
+                },
+                urgent_support: {
+                    product: "support",
+                    text: "I can guide you quickly. Please do not share OTP, CVV, PIN, passwords, or full account numbers here. For a lost card or suspicious transaction, blocking the card and contacting official bank support should be the immediate step.",
+                    chips: ["Block card steps", "Fraud support", "Safe banking tips"]
+                },
+                general: {
+                    product: adyaState.memory.product || "banking services",
+                    text: "I can help you navigate faster. Tell me whether you want loans, cards, savings, investments, or support, and I will guide you like a digital relationship manager.",
+                    chips: ["Loans", "Credit cards", "Savings", "Investments"]
+                }
+            };
+
+            const reply = replies[intent];
+            adyaState.memory.product = reply.product;
+            return reply;
+        }
+
+        function handleUserMessage(text) {
+            const cleanText = text.trim();
+            if (!cleanText) return;
+            openAdya();
+            appendMessage("user", cleanText);
+            adyaInput.value = "";
+            const reply = buildAdyaReply(cleanText);
+            adyaStatus.textContent = `Focused on ${reply.product}`;
+            showTyping(() => {
+                appendMessage("bot", reply.text);
+                setSuggestions(reply.chips);
+            });
+        }
+
+        function runBehaviorChecks() {
+            const now = Date.now();
+            if (now - adyaState.lastActivity > 24000) {
+                showNudge(
+                    "idle",
+                    "Hi, need a hand?",
+                    "I can help you compare credit cards, loans, savings accounts, and investment options.",
+                    ["Compare products", "Recommend for me", "Talk to ADYA"]
+                );
+            }
+
+            const recentScrolls = adyaState.scrollEvents.filter((time) => now - time < 4500);
+            const recentClicks = adyaState.clickEvents.filter((time) => now - time < 3500);
+            if (recentScrolls.length >= 7 || recentClicks.length >= 5 || adyaState.hoveredMenuCount >= 5) {
+                showNudge(
+                    "confusion",
+                    "I can guide you faster",
+                    "I noticed a lot of browsing activity. Can I help you find the right banking service?",
+                    ["Find a service", "Compare options", "Get recommendation"]
+                );
+            }
+        }
+
+        adyaLauncher.addEventListener("click", openAdya);
+        adyaClose.addEventListener("click", closeAdya);
+        adyaNudgeOpen.addEventListener("click", openAdya);
+        adyaNudgeClose.addEventListener("click", () => adyaNudge.classList.remove("is-visible"));
+        adyaForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            handleUserMessage(adyaInput.value);
+        });
+
+        document.addEventListener("mousemove", (event) => {
+            const now = Date.now();
+            const deltaY = adyaState.lastMouseY - event.clientY;
+            const deltaTime = Math.max(1, now - adyaState.lastMouseTime);
+            const upwardVelocity = deltaY / deltaTime;
+            markAdyaActivity();
+            if ((event.clientY < 54 && deltaY > 30) || upwardVelocity > 1.1) {
+                adyaState.upwardMoves += 1;
+            }
+            if (adyaState.upwardMoves >= 3 && event.clientY < 90) {
+                const context = getCurrentBankingContext();
+                showNudge(
+                    "exit-intent",
+                    "Before you go",
+                    context.product === "loans"
+                        ? "I noticed you are exploring loan options. Would you like personalized EMI recommendations?"
+                        : "Can I help you find the best banking option for your needs?",
+                    context.suggestions
+                );
+            }
+            adyaState.lastMouseY = event.clientY;
+            adyaState.lastMouseTime = now;
+        });
+
+        document.addEventListener("click", () => {
+            markAdyaActivity("click");
+            adyaState.clickEvents.push(Date.now());
+            adyaState.clickEvents = adyaState.clickEvents.slice(-12);
+        });
+
+        document.addEventListener("mouseover", (event) => {
+            if (event.target.closest(".nav, .pill, .card, button")) {
+                adyaState.hoveredMenuCount += 1;
+                window.setTimeout(() => {
+                    adyaState.hoveredMenuCount = Math.max(0, adyaState.hoveredMenuCount - 1);
+                }, 5000);
+            }
+        });
+
+        deck.addEventListener("scroll", () => {
+            markAdyaActivity("scroll");
+            adyaState.scrollEvents.push(Date.now());
+            adyaState.scrollEvents = adyaState.scrollEvents.slice(-16);
+
+            const index = currentSlideIndex();
+            adyaState.activeSlide = index;
+            adyaState.slideVisits[index] = adyaState.slideVisits[index] || { enteredAt: Date.now(), nudged: false, visits: 0 };
+            adyaState.slideVisits[index].visits += 1;
+        }, { passive: true });
+
+        window.setInterval(() => {
+            const index = currentSlideIndex();
+            const visit = adyaState.slideVisits[index] || { enteredAt: Date.now(), nudged: false, visits: 1 };
+            adyaState.slideVisits[index] = visit;
+            if (!visit.nudged && Date.now() - visit.enteredAt > 15000) {
+                const context = getCurrentBankingContext();
+                visit.nudged = true;
+                showNudge(`page-context-${index}`, `Exploring ${context.product}?`, context.proactive, context.suggestions);
+            }
+            runBehaviorChecks();
+        }, 2400);
+
+        window.addEventListener("blur", () => {
+            const context = getCurrentBankingContext();
+            showNudge("window-blur", "Before you go", "Can I help you find the best banking option for your needs?", context.suggestions);
+        });
+
+        appendMessage("bot", "Hello, I am ADYA, your digital banking relationship manager. I can help you navigate products, compare options, calculate EMI, and understand next steps without interrupting your browsing.");
+        setSuggestions(["I need a loan", "I travel frequently", "Compare savings", "Investment options"]);
+        adyaState.slideVisits[0] = { enteredAt: Date.now(), nudged: false, visits: 1 };
+    </script>
+</body>
+</html>

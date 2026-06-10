@@ -1,6 +1,22 @@
 INTENT_PATTERNS = [
     (
-        ["fraud", "scam", "otp", "lost card", "suspicious", "unauthorized"],
+        [
+            "fraud",
+            "scam",
+            "otp",
+            "lost card",
+            "stolen card",
+            "card stolen",
+            "stolen",
+            "theft",
+            "suspicious",
+            "unauthorized",
+            "dispute",
+            "block card",
+            "freeze card",
+            "compromised",
+            "hacked",
+        ],
         "security_fraud_assistance",
     ),
     (
@@ -29,7 +45,7 @@ INTENT_PATTERNS = [
         "credit_card_recommendation",
     ),
     (
-        ["invest", "wealth", "mutual fund", "deposit", "portfolio"],
+        ["invest", "wealth", "mutual fund", "deposit", "fixed deposit", "fd", "recurring deposit", "rd", "sip", "portfolio"],
         "investment_guidance",
     ),
     (

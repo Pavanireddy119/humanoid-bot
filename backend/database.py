@@ -71,6 +71,40 @@ class Recommendation(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
 
+class Product(Base):
+    __tablename__ = "products"
+
+    id = Column(Integer, primary_key=True, index=True)
+    product_type = Column(String, index=True, nullable=False)
+    name = Column(String, unique=True, index=True, nullable=False)
+    description = Column(Text, nullable=True)
+    metadata_json = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class Document(Base):
+    __tablename__ = "documents"
+
+    id = Column(Integer, primary_key=True, index=True)
+    filename = Column(String, unique=True, index=True, nullable=False)
+    source = Column(String, nullable=True)
+    metadata_json = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class PageInteraction(Base):
+    __tablename__ = "page_interactions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    session_id = Column(String, index=True, nullable=False)
+    page = Column(String, index=True, nullable=False)
+    hovered_element = Column(String, nullable=True)
+    selected_product = Column(String, nullable=True)
+    user_intent = Column(String, nullable=True)
+    context_json = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, index=True)
+
+
 class Lead(Base):
     __tablename__ = "leads"
 

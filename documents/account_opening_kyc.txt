@@ -1,0 +1,24 @@
+NexGen Bank Account Opening and KYC Guide
+
+Savings Account
+A savings account is intended for personal banking, deposits, digital payments, debit card access, and interest earnings. Applicants must satisfy the bank's identity, address, age, and verification requirements.
+
+Current Account
+A current account is intended for businesses, professionals, and organizations that make frequent receipts and payments. Business registration or constitution documents may be required in addition to the authorized signatories' KYC documents.
+
+Premium Account
+A premium account provides enhanced transaction limits, preferential relationship service, and selected lifestyle benefits. Minimum balance and eligibility requirements depend on the selected plan.
+
+Individual KYC Documents
+Customers should generally provide PAN, one accepted identity proof, one accepted address proof, a recent photograph, an active mobile number, and any declarations required by the bank. Accepted proofs may include Aadhaar, passport, driving licence, or voter ID, subject to current bank policy.
+
+Digital KYC Steps
+1. Choose the account type.
+2. Enter personal and contact details.
+3. Submit PAN and accepted identity and address documents.
+4. Complete mobile OTP and identity verification.
+5. Review account terms and minimum balance requirements.
+6. Complete video or branch verification when requested.
+7. Receive account details after successful verification.
+
+Customers should never share an OTP, PIN, password, or card security code with anyone.

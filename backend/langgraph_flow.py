@@ -23,6 +23,7 @@ class AgentState(TypedDict, total=False):
     model: Optional[str]
     behavior: Dict[str, Any]
     behavior_summary: Dict[str, Any]
+    conversation_history: List[Dict[str, str]]
     sentiment: Dict[str, Any]
     decision: Dict[str, Any]
     should_engage: bool

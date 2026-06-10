@@ -48,11 +48,15 @@ OVERRIDE_RULES = [
     (lambda behavior, sentiment, signals: "form_abandoned" in signals, "abandoned_form_recovery"),
     (lambda behavior, sentiment, signals: sentiment.get("emotion") == "urgent", "security_fraud_assistance"),
     (lambda behavior, sentiment, signals: "faq_repeat" in signals, "customer_support_faq"),
-    (lambda behavior, sentiment, signals: "search_repeat" in signals and (
-        "loan_recommendation" if behavior.get("page_category") == "loan" else
-        "credit_card_recommendation" if behavior.get("page_category") == "card" else
-        "investment_guidance"
-    )),
+    (
+        lambda behavior, sentiment, signals: "search_repeat" in signals
+        and behavior.get("page_category") in {"loan", "card", "investment"},
+        lambda behavior, sentiment, signals: (
+            "loan_recommendation" if behavior.get("page_category") == "loan" else
+            "credit_card_recommendation" if behavior.get("page_category") == "card" else
+            "investment_guidance"
+        ),
+    ),
     (lambda behavior, sentiment, signals: "emi_interest" in signals, "loan_recommendation"),
     (lambda behavior, sentiment, signals: "negative_engagement" in signals, "customer_support_faq"),
     (lambda behavior, sentiment, signals: behavior.get("page_category") == "loan", "loan_recommendation"),
@@ -72,10 +76,10 @@ def recommend_product_node(state: dict) -> dict:
     sentiment = state.get("sentiment") or {}
     signals = set(behavior.get("signals") or [])
 
-    intent = next(
-        (rule_intent for rule_fn, rule_intent in OVERRIDE_RULES if rule_fn(behavior, sentiment, signals)),
-        intent,
-    )
+    for rule_fn, rule_intent in OVERRIDE_RULES:
+        if rule_fn(behavior, sentiment, signals):
+            intent = rule_intent(behavior, sentiment, signals) if callable(rule_intent) else rule_intent
+            break
 
     recommendation = PRODUCTS.get(intent, PRODUCTS["customer_support_faq"])
     return {"intent": intent, "recommendation": recommendation}

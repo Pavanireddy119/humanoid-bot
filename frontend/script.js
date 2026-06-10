@@ -17,15 +17,17 @@ const API_FALLBACKS = Array.from(new Set([
 const SESSION_KEY = "nexgen_bank_session_id";
 const CHAT_KEY = "nexgen_bank_chat_history";
 const DISMISSED_KEY = "nexgen_bank_assistant_dismissed_until";
+const INITIAL_POPUP_SESSION_KEY = "nexgen_bank_initial_popup_shown";
 const PAGE_KEY_PREFIX = "nexgen_page_visits_";
 const ANALYTICS_KEY = "nexgen_bank_analytics";
-// Shorter cooldowns make local development and testing less frustrating.
-const DISMISS_COOLDOWN_MS = 15 * 1000; // 15s
-const POPUP_COOLDOWN_MS = 30 * 1000; // 30s
-const BUBBLE_COOLDOWN_MS = 90 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const INITIAL_WELCOME_DELAY_MS = 1000;
+const DISMISS_COOLDOWN_MS = DAY_MS;
+const POPUP_COOLDOWN_MS = DAY_MS;
+const BUBBLE_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
 const BUBBLE_DISPLAY_MS = 12000;
-const IDLE_POPUP_MIN_MS = 10000;
-const IDLE_POPUP_MAX_MS = 15000;
+const IDLE_POPUP_MIN_MS = 20000;
+const IDLE_POPUP_MAX_MS = 30000;
 const PASSIVE_POPUP_DELAY_MS = 10000;
 const PASSIVE_HOVER_DELAY_MS = 1800;
 const PASSIVE_MOVEMENT_DELAY_MS = 12000;
@@ -44,13 +46,15 @@ const NEGATIVE_CLICK_WINDOW_MS = 2500;
 const NEGATIVE_CLICK_THRESHOLD = 4;
 const LONG_SESSION_THRESHOLD_MS = 180 * 1000;
 const EXIT_INTENT_BUFFER_MS = 800;
+const EXIT_UPWARD_VELOCITY_THRESHOLD = 1.05;
+const EXIT_TOP_ZONE_PX = 80;
 const RAPID_SCROLL_EVENTS_MIN = 3;
 const RAPID_SCROLL_WINDOW_MS = 2000;
 const RAPID_SCROLL_SPEED_THRESHOLD = 30; // pixels per scroll event average (lowered to detect faster)
 
 // Testing flag: when true, hover/rapid-scroll popup conditions bypass dismissal cooldowns.
 // WARNING: temporary — revert to `false` after testing in production.
-const TEST_BYPASS_HOVER_POPUP = true;
+const TEST_BYPASS_HOVER_POPUP = false;
 
 const page = document.body.dataset.page || "home";
 const isMobileUser = /Mobi|Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent) || navigator.maxTouchPoints > 0;
@@ -105,12 +109,16 @@ let popupRetryTimer = null;
 let searchHistory = [];
 let faqHistory = [];
 let productNavHistory = [];
+let lastAssistantProductTopic = null;
+let lastAssistantProductPrompt = "";
 let calculatorInteractions = 0;
 let mobileTapHistory = [];
 let mobileScrollStart = 0;
 let negativeClickTracker = { lastElement: null, count: 0, lastTime: 0 };
 const MOUSE_MOVE_THROTTLE_MS = 250;
 let lastMouseMove = 0;
+let lastMouseY = window.innerHeight;
+let lastMouseMoveAt = Date.now();
 let activityIdleTimer = null;
 let analyticsState = loadAnalyticsState();
 
@@ -289,7 +297,7 @@ function clearProactiveBubble() {
 }
 
 function showProactiveBubble(message, metadata = {}) {
-    if (!canAutoOpenAssistant() || isAssistantOpen()) return;
+    if (!canShowAssistantPrompt() || isAssistantOpen()) return;
     const now = Date.now();
     if (now < bubbleCooldownUntil) return;
     if (!message || message === lastBubbleMessage) return;
@@ -311,21 +319,61 @@ function showProactiveBubble(message, metadata = {}) {
                 <div class="ai-proactive-subtitle">Tap to open ADYA for a quick answer.</div>
             </div>
         </div>
+        <div class="ai-proactive-quick-actions">
+            <button type="button" data-prompt="Tell me about personal loans">Personal Loans</button>
+            <button type="button" data-prompt="Tell me about home loans">Home Loans</button>
+            <button type="button" data-prompt="Tell me about savings accounts">Savings Accounts</button>
+            <button type="button" data-prompt="Recommend credit cards for me">Credit Cards</button>
+            <button type="button" data-prompt="Tell me about fixed deposits">Fixed Deposits</button>
+            <button type="button" data-chat="true">Chat with AI</button>
+        </div>
         <div class="ai-proactive-actions">
-            <button type="button" class="ai-proactive-btn">Yes, show me</button>
-            <button type="button" class="ai-proactive-close" aria-label="Dismiss">×</button>
+            <button type="button" class="ai-proactive-btn">Open ADYA</button>
+            <button type="button" class="ai-proactive-minimize" aria-label="Minimize">-</button>
+            <button type="button" class="ai-proactive-close" aria-label="Dismiss">x</button>
         </div>
     `;
 
     root.appendChild(proactiveBubble);
+    track("popup_impression", {
+        element: metadata.triggerType || "smart_popup",
+        metadata: { trigger_type: metadata.triggerType || "smart_popup", message }
+    });
     document.querySelectorAll(".ai-launcher-wrapper").forEach((node) => node.classList.add("proactive"));
 
     proactiveBubble.querySelector(".ai-proactive-btn").addEventListener("click", () => {
+        track("popup_click", {
+            element: "open_adya",
+            metadata: { trigger_type: metadata.triggerType || "smart_popup", clicked: true }
+        });
         clearProactiveBubble();
         forceOpenAssistant(message);
     });
+    proactiveBubble.querySelectorAll(".ai-proactive-quick-actions button").forEach((button) => {
+        button.addEventListener("click", () => {
+            track("popup_click", {
+                element: button.textContent.trim(),
+                metadata: { trigger_type: metadata.triggerType || "smart_popup", clicked: true }
+            });
+            clearProactiveBubble();
+            if (button.dataset.chat === "true") {
+                openAssistant(undefined, true);
+                return;
+            }
+            forceOpenAssistant(button.dataset.prompt || button.textContent.trim());
+        });
+    });
+    proactiveBubble.querySelector(".ai-proactive-minimize").addEventListener("click", (event) => {
+        event.stopPropagation();
+        clearProactiveBubble();
+    });
     proactiveBubble.querySelector(".ai-proactive-close").addEventListener("click", (event) => {
         event.stopPropagation();
+        track("popup_dismiss", {
+            element: "close",
+            metadata: { trigger_type: metadata.triggerType || "smart_popup", clicked: false }
+        });
+        dismissAssistantPrompt(DISMISS_COOLDOWN_MS);
         clearProactiveBubble();
     });
 
@@ -333,18 +381,14 @@ function showProactiveBubble(message, metadata = {}) {
 }
 
 function triggerAssistantEngagement(triggerType, overrideMessage, openNow = false, metadata = {}) {
-    if (!canAutoOpenAssistant() || isAssistantOpen()) return;
+    if (isAssistantOpen()) return;
     analyticsState.last_engagement_type = triggerType;
     saveAnalyticsState();
 
     const message = overrideMessage || personalizeEngagementMessage(triggerType, metadata);
-    if (shouldOpenAssistantDirectly(triggerType) || openNow) {
-        markTriggered(triggerType);
-        forceOpenAssistant(message);
-        return;
-    }
+    if (!canShowAssistantPrompt()) return;
     markTriggered(triggerType);
-    showProactiveBubble(message, metadata);
+    showProactiveBubble(message, { ...metadata, triggerType });
 }
 
 function inferPageInterest() {
@@ -400,8 +444,42 @@ function getButtonHoverPopupMessage(control) {
     }
 }
 
+function getTopicFromAssistantPrompt(message) {
+    const lower = (message || "").toLowerCase();
+    if (/(loan|emi|mortgage|borrow|home loan|personal loan|car loan|auto loan)/.test(lower)) return "loans";
+    if (/(credit card|card|cashback|reward|annual fee|lounge)/.test(lower)) return "credit cards";
+    if (/(investment|invest|fixed deposit|recurring deposit|mutual fund|fd|rd|sip|deposit)/.test(lower)) return "investments";
+    if (/(account|savings|current account|digital account|open an account)/.test(lower)) return "accounts";
+    if (/(insurance|coverage|premium|claim|policy)/.test(lower)) return "insurance";
+    if (/(support|transaction|net banking|documentation|customer)/.test(lower)) return "support";
+    return null;
+}
+
+function isAffirmativeReply(text) {
+    return /^(yes|yeah|yep|sure|ok|okay|yup|please|haan|ha|s|yes please)\.?$/i.test((text || "").trim());
+}
+
+function getProductExplanationQuery(topic) {
+    switch (topic) {
+        case "loans":
+            return "Please explain NexGen Bank loan products and loan options, including EMI, eligibility, interest rates, tenure, processing fees, and features.";
+        case "credit cards":
+            return "Please explain NexGen Bank credit card products, including cashback cards, travel rewards cards, premium cards, benefits, fees, eligibility, and credit limits.";
+        case "investments":
+            return "Please explain NexGen Bank investment products, including savings accounts, fixed deposits, recurring deposits, mutual funds, interest rates, minimum amount, features, and risks.";
+        case "accounts":
+            return "Please explain NexGen Bank account products, account opening, savings accounts, minimum balance, documents, and digital banking features.";
+        case "insurance":
+            return "Please explain NexGen Bank insurance products, coverage, premiums, claims, and policy options.";
+        case "support":
+            return "Please explain NexGen Bank support options for transactions, net banking, documentation, account services, and complaints.";
+        default:
+            return "";
+    }
+}
+
 function scheduleButtonHoverPopup(control) {
-    if (!(canAutoOpenAssistant() || TEST_BYPASS_HOVER_POPUP) || isAssistantOpen()) return;
+    if (isAssistantOpen()) return;
     clearTimeout(buttonHoverPopupTimer);
     const message = getButtonHoverPopupMessage(control) || "I can help you with this smart banking option.";
     const elementLabel = control.dataset.track || control.dataset.openChat || control.textContent.trim().slice(0, 80);
@@ -411,7 +489,7 @@ function scheduleButtonHoverPopup(control) {
             element: elementLabel,
             metadata: { button_hover_hesitation: true }
         });
-        openAssistant(message, true);
+        triggerAssistantEngagement('button_hover_hesitation', message, false, { pageCategory: inferPageInterest() });
     }, BUTTON_HOVER_DELAY_MS);
 }
 
@@ -552,7 +630,7 @@ function setupFormHesitation() {
         const inputs = form.querySelectorAll('input, textarea, select');
         inputs.forEach((field) => {
             field.addEventListener('focus', () => {
-                if (!canAutoOpenAssistant() || formSubmitted || isAssistantOpen()) return;
+                if (!canShowAssistantPrompt() || formSubmitted || isAssistantOpen()) return;
                 clearTimeout(formHesitationTimer);
                 formHesitationTimer = setTimeout(() => {
                     track('form_hesitation', {
@@ -600,28 +678,20 @@ function setupMobileEngagementTriggers() {
 
 function setupExitIntentTracking() {
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden' && !isAssistantOpen() && canAutoOpenAssistant() && canTriggerType('exit_intent')) {
+        if (document.visibilityState === 'hidden' && !isAssistantOpen() && canShowAssistantPrompt() && canTriggerType('exit_intent')) {
             markTriggered('exit_intent');
             track('exit_intent', { metadata: { exit_intent: true } });
-            if (isMobileUser) {
-                triggerAssistantEngagement('exit_intent', 'Before you leave, would you like quick banking assistance?', false, { pageCategory: inferPageInterest() });
-            } else {
-                forceOpenAssistant('Before you leave, would you like quick banking assistance?');
-            }
+            triggerAssistantEngagement('exit_intent', 'Before you go, can I help you find the best banking option for your needs?', false, { pageCategory: inferPageInterest() });
         }
     });
 
     if (window.history && history.pushState) {
         history.replaceState({ assistantPopup: true }, '', window.location.href);
         window.addEventListener('popstate', (event) => {
-            if (!isAssistantOpen() && canAutoOpenAssistant() && canTriggerType('exit_intent')) {
+            if (!isAssistantOpen() && canShowAssistantPrompt() && canTriggerType('exit_intent')) {
                 markTriggered('exit_intent');
                 track('exit_intent', { metadata: { exit_intent: true } });
-                if (isMobileUser) {
-                    triggerAssistantEngagement('exit_intent', 'Thinking of going back? I can help you finish your banking task.', false, { pageCategory: inferPageInterest() });
-                } else {
-                    forceOpenAssistant('Thinking of going back? I can help you finish your banking task.');
-                }
+                triggerAssistantEngagement('exit_intent', 'Thinking of going back? I can help you finish your banking task.', false, { pageCategory: inferPageInterest() });
             }
         });
     }
@@ -683,7 +753,9 @@ function assistantMarkup() {
                     <img class="ai-launcher-avatar-img" src="assets/adya_avatar.png" alt="ADYA - Banking AI Assistant">
                     <span class="ai-online-indicator"></span>
                 </div>
+                <span id="ai-unread-badge" class="ai-unread-badge hidden" aria-label="New assistant message">1</span>
             </button>
+            <div id="ai-launcher-tooltip" class="ai-launcher-tooltip" role="status">Need help? Ask ADYA</div>
             <div class="ai-launcher-text-label">Ask ADYA</div>
         </div>
 
@@ -698,19 +770,11 @@ function assistantMarkup() {
                         </div>
                         <div class="ai-header-text">
                             <div class="ai-header-title">ADYA Banking Assistant</div>
-                            <p>Enterprise-grade financial guidance, fast.</p>
+                            <p><span class="ai-status-dot"></span>Online now</p>
                         </div>
                     </div>
                     <div class="ai-header-actions">
-                        <button id="ai-voice" class="ai-icon-btn" type="button" title="Voice Assist">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 1.5a3.5 3.5 0 0 1 3.5 3.5v5a3.5 3.5 0 0 1-7 0v-5A3.5 3.5 0 0 1 12 1.5z"/>
-                                <path d="M8.5 12.5v1a3.5 3.5 0 0 0 7 0v-1"/>
-                                <line x1="12" y1="18" x2="12" y2="22"/>
-                                <path d="M8 22h8"/>
-                            </svg>
-                        </button>
-                        <button id="ai-minimize" class="ai-icon-btn" type="button" title="Minimize">
+                        <button id="ai-minimize" class="ai-icon-btn" type="button" title="Minimize" aria-label="Minimize assistant">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                             </svg>
@@ -728,21 +792,25 @@ function assistantMarkup() {
                     <div id="assistant-messages" class="ai-messages-container"></div>
                     <div id="assistant-suggestions" class="ai-suggestions-container hidden"></div>
                     <div class="ai-quick-actions">
-                        <button type="button" class="ai-quick-action-card" data-action="Apply Now">
-                            <strong>Apply Now</strong>
-                            <p>Get the right bank offer fast.</p>
+                        <button type="button" class="ai-quick-action-card" data-action="Recommend credit cards for me">
+                            <strong>Credit Cards</strong>
+                            <p>Cashback, travel, and rewards cards.</p>
                         </button>
-                        <button type="button" class="ai-quick-action-card" data-action="Compare Plans">
-                            <strong>Compare Plans</strong>
-                            <p>See the best loan and card options.</p>
+                        <button type="button" class="ai-quick-action-card" data-action="Help me choose a loan">
+                            <strong>Loans</strong>
+                            <p>Eligibility, documents, and offers.</p>
                         </button>
-                        <button type="button" class="ai-quick-action-card" data-action="EMI Calculator">
+                        <button type="button" class="ai-quick-action-card" data-action="Tell me about savings accounts">
+                            <strong>Savings Account</strong>
+                            <p>Open account, KYC, and benefits.</p>
+                        </button>
+                        <button type="button" class="ai-quick-action-card" data-action="Help me plan my investments">
+                            <strong>Investments</strong>
+                            <p>FD, RD, mutual funds, and planning.</p>
+                        </button>
+                        <button type="button" class="ai-quick-action-card" data-action="Calculate EMI for a loan">
                             <strong>EMI Calculator</strong>
-                            <p>Calculate monthly payments instantly.</p>
-                        </button>
-                        <button type="button" class="ai-quick-action-card" data-action="Talk to Expert">
-                            <strong>Talk to Expert</strong>
-                            <p>Connect with a banking specialist.</p>
+                            <p>Estimate monthly payments quickly.</p>
                         </button>
                     </div>
                 </div>
@@ -750,6 +818,11 @@ function assistantMarkup() {
                 <footer class="ai-chat-footer">
                     <form id="assistant-form" class="ai-input-form">
                         <div class="ai-input-wrapper">
+                            <button type="button" class="ai-input-tool-btn" title="Attach document" aria-label="Attach document">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 1 1-2.83-2.83l8.49-8.48"/>
+                                </svg>
+                            </button>
                             <input id="assistant-input" type="text" placeholder="How can I help you today?" autocomplete="off">
                             <button type="submit" class="ai-send-btn" title="Send message">
                                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6915026,12.4744748 L3.50612381,13.2599618 C3.19218622,13.2599618 3.03521743,13.4170592 3.03521743,13.5741566 L1.15159189,20.0151496 C0.8376543,20.8006365 0.99,21.89 1.77946707,22.52 C2.41,22.99 3.50612381,23.1 4.13399899,22.8429026 L21.714504,14.0454487 C22.6563168,13.5741566 23.1272231,12.6315722 22.9702544,11.6889879 L4.13399899,1.16350636 C3.34915502,0.9 2.40734225,0.9 1.77946707,1.4429026 C0.994623095,2.0705983 0.837654326,3.0131826 1.15159189,3.88540137 L3.03521743,10.3264024 C3.03521743,10.4835 3.19218622,10.6405974 3.50612381,10.6405974 L16.6915026,11.4260844 C16.6915026,11.4260844 17.1624089,11.4260844 17.1624089,12.0537801 C17.1624089,12.6814758 16.6915026,12.4744748 16.6915026,12.4744748 Z"/></svg>
@@ -769,22 +842,11 @@ function initAssistant() {
 
     root.innerHTML = assistantMarkup();
     const launcher = document.getElementById("assistant-launcher");
-    const scheduleHoverOpen = (control) => {
-        clearTimeout(buttonHoverTimer);
-        buttonHoverTimer = setTimeout(() => {
-            track("button_hover_hesitation", {
-                element: control.dataset.track || control.textContent.trim().slice(0, 60),
-                metadata: { button_hover_hesitation: true }
-            });
-            // Open the assistant on every launcher hover (after the hover delay).
-            // Allow explicit user hover to reopen even if the popup was dismissed earlier.
-            if (!isAssistantOpen()) {
-                openAssistant(undefined, true);
-            }
-        }, BUTTON_HOVER_DELAY_MS);
-    };
 
-    launcher.addEventListener("mouseenter", () => scheduleHoverOpen(launcher));
+    // Hover over the launcher should not open the assistant automatically.
+    launcher.addEventListener("mouseenter", () => {
+        // Keep the assistant non-intrusive and only open on user click.
+    });
     launcher.addEventListener("mouseleave", () => {
         clearTimeout(buttonHoverTimer);
     });
@@ -793,6 +855,14 @@ function initAssistant() {
         event.stopPropagation();
         openAssistant(undefined, true);
     });
+    const minimizeButton = document.getElementById("ai-minimize");
+    if (minimizeButton) {
+        minimizeButton.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            minimizeAssistant();
+        });
+    }
     const closeButton = document.getElementById("ai-close");
     if (closeButton) {
         closeButton.addEventListener("click", (event) => {
@@ -801,16 +871,7 @@ function initAssistant() {
             closeAssistant();
         });
     }
-    const minimizeButton = document.getElementById("ai-minimize");
-    if (minimizeButton) {
-        minimizeButton.addEventListener("click", (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            toggleAssistantMinimize();
-        });
-    }
     document.getElementById("assistant-form").addEventListener("submit", handleChatSubmit);
-    setupVoiceAssistant();
     setupQuickActionButtons();
     const requestCallbackButton = document.getElementById("assistant-request-callback");
     const specialistHelpButton = document.getElementById("assistant-specialist-help");
@@ -821,7 +882,7 @@ function initAssistant() {
                 page,
                 metadata: { source: "assistant_popup" }
             });
-            openAssistant();
+            openAssistant(undefined, true);
             presentLeadCapture("Need a quick callback? Share your contact details and our team will reach out shortly.");
             addMessage("I can have a specialist call you back. Please share your contact details.", "bot");
         });
@@ -871,10 +932,16 @@ function initAssistant() {
     schedulePageIntentPopup();
     scheduleDefaultWelcomePopup();
 
-    if ((page.includes("loan") || page.includes("card") || page.includes("credit")) && canAutoOpenAssistant()) {
+    if ((page.includes("loan") || page.includes("card") || page.includes("credit")) && canShowAssistantPrompt()) {
         setTimeout(() => {
-            if (!isAssistantOpen() && canAutoOpenAssistant()) {
-                forceOpenAssistant("Looking for the best loan or credit card offers? I can compare the top banking products for your needs.");
+            if (!isAssistantOpen() && canShowAssistantPrompt()) {
+                markTriggered('product_interest');
+                triggerAssistantEngagement(
+                    'product_interest',
+                    "Looking for the best loan or credit card offers? I can compare the top banking products for your needs.",
+                    false,
+                    { pageCategory: inferPageInterest() }
+                );
             }
         }, 9000);
     }
@@ -901,7 +968,7 @@ function handleSiteClose(button) {
     if (!closeAttempted) {
         closeAttempted = true;
         button.textContent = "Close Again";
-        openAssistant();
+        openAssistant(undefined, true);
         addMessage("Before you go, can I help with anything regarding your banking, accounts, or services?", "bot");
         return;
     }
@@ -939,10 +1006,11 @@ function openAssistant(prefillMessage, ignoreCooldown = false) {
     localStorage.removeItem(DISMISSED_KEY);
     panel.classList.remove("hidden");
     launcher.classList.add("hidden");
+    setLauncherNotification(false);
     applyAssistantMinimizedState(false);
     const messagesContainer = document.getElementById("assistant-messages");
     if (messagesContainer && !messagesContainer.children.length) {
-        addMessage("Hi 👋 I'm ADYA! Need help choosing the right banking product?", "bot");
+        addMessage("Hi 👋 I’m ADYA, your AI Banking Assistant.\nI can help you with loans, cards, accounts, investments, and smart banking guidance.", "bot");
     }
     if (!document.querySelector(".ai-messages-container .ai-message")) {
         resetAssistantSearchView();
@@ -965,11 +1033,16 @@ function setupLoanHoverPopup() {
     const loanTriggers = document.querySelectorAll('a[href*="loan"], button[data-track="explore-loans"], a[data-track="explore-loans"]');
     loanTriggers.forEach((target) => {
         target.addEventListener("mouseenter", () => {
-            // Allow loan hover to trigger every time (after the delay).
-            if (!(canAutoOpenAssistant() || TEST_BYPASS_HOVER_POPUP) || isAssistantOpen()) return;
+            // Allow loan hover to trigger a non-blocking prompt after the delay.
+            if (isAssistantOpen()) return;
             clearTimeout(loanHoverTimer);
             loanHoverTimer = setTimeout(() => {
-                forceOpenAssistant("Can I explain about loans? I can help with EMI, eligibility, and best loan offers.");
+                triggerAssistantEngagement(
+                    "loan_hover",
+                    "Can I explain about loans? I can help with EMI, eligibility, and best loan offers.",
+                    false,
+                    { pageCategory: "loan" }
+                );
             }, LOAN_HOVER_DELAY_MS);
         });
         target.addEventListener("mouseleave", () => {
@@ -995,41 +1068,47 @@ function schedulePageIntentPopup() {
     const message = getIntentPopupMessage();
     if (!message || !canTriggerType('product_interest')) return;
     setTimeout(() => {
-        if (!isAssistantOpen() && canAutoOpenAssistant()) {
+        if (!isAssistantOpen() && canShowAssistantPrompt()) {
             markTriggered('product_interest');
-            if (isMobileUser) {
-                triggerAssistantEngagement("product_interest", message, false, { pageCategory: inferPageInterest() });
-            } else {
-                forceOpenAssistant(message);
-            }
+            triggerAssistantEngagement("product_interest", message, false, { pageCategory: inferPageInterest() });
         }
-    }, 12000);
+    }, 15000);
 }
 
 function scheduleWelcomeAssistant() {
-    if (!canAutoOpenAssistant() || isAssistantOpen()) return;
+    if (!canShowAssistantPrompt() || isAssistantOpen()) return;
     const message = repeatedVisits > 1 ?
         "Welcome back! Would you like to continue where you left off?" :
         "Welcome to NextGen Bank 👋 I can help you find loans, credit cards, or investment plans instantly.";
     welcomeAssistantTimer = setTimeout(() => {
-        if (!isAssistantOpen() && canAutoOpenAssistant()) {
+        if (!isAssistantOpen() && canShowAssistantPrompt()) {
             triggerAssistantEngagement("repeated_visit", message, false, { pageCategory: inferPageInterest() });
         }
-    }, 11000);
+    }, 18000);
 }
 
 function scheduleDefaultWelcomePopup() {
-    if (isAssistantOpen()) return;
+    if (isAssistantOpen() || sessionStorage.getItem(INITIAL_POPUP_SESSION_KEY) === "true") return;
     setTimeout(() => {
-        if (!isAssistantOpen() && canAutoOpenAssistant()) {
-            triggerAssistantEngagement("idle_time", "Hello! I'm ADYA, your digital banking assistant. How can I help you today?", false, { pageCategory: inferPageInterest() });
+        if (!isAssistantOpen() && canShowAssistantPrompt()) {
+            sessionStorage.setItem(INITIAL_POPUP_SESSION_KEY, "true");
+            triggerAssistantEngagement(
+                "initial_welcome",
+                "👋 Welcome to ABC Bank! I can help you with loans, savings accounts, credit cards, fixed deposits, internet banking, and more.",
+                false,
+                { pageCategory: inferPageInterest() }
+            );
         }
-    }, 12000);
+    }, INITIAL_WELCOME_DELAY_MS);
 }
 
 function minimizeAssistant() {
     assistantMinimized = true;
     applyAssistantMinimizedState(true);
+    const panel = document.getElementById("assistant-panel");
+    const launcher = document.getElementById("assistant-launcher");
+    if (panel) panel.classList.add("hidden");
+    if (launcher) launcher.classList.remove("hidden");
 }
 
 function maximizeAssistant() {
@@ -1063,10 +1142,10 @@ function applyAssistantMinimizedState(minimized) {
     } else {
         panel.classList.remove("minimized");
         messages?.classList.remove("hidden");
-        suggestions?.classList.remove("hidden");
-        quickActions?.classList.remove("hidden");
-        recommendations?.classList.remove("hidden");
-        leadSection?.classList.remove("hidden");
+        suggestions?.classList.add("hidden");  // Always hide suggestions - keep only chat
+        quickActions?.classList.add("hidden");  // Hide quick actions
+        recommendations?.classList.add("hidden");  // Hide recommendations
+        leadSection?.classList.add("hidden");  // Hide lead section
         inputForm?.classList.remove("hidden");
     }
 }
@@ -1126,65 +1205,24 @@ function forceOpenAssistant(message) {
     assistantDismissedUntil = 0;
     localStorage.removeItem(DISMISSED_KEY);
     clearPopupRetryTimer();
-    openAssistant();
+    openAssistant(undefined, true);
     if (message) {
+        lastAssistantProductPrompt = message;
+        lastAssistantProductTopic = getTopicFromAssistantPrompt(message);
         addMessage(message, "bot");
     }
 }
 
-function setupVoiceAssistant() {
-    const voiceButton = document.getElementById("ai-voice");
-    if (!voiceButton) return;
-    voiceButton.addEventListener("click", () => {
-        if (!isAssistantOpen()) {
-            openAssistant();
-        }
-        startVoiceListening();
-    });
-}
-
-function startVoiceListening() {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-        addMessage("Voice assistant is not supported in this browser.", "bot");
-        return;
-    }
-    const voiceButton = document.getElementById("ai-voice");
-    if (voiceButton) voiceButton.classList.add("listening");
-    const recognition = new SpeechRecognition();
-    recognition.lang = "en-US";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.onresult = (event) => {
-        const transcript = Array.from(event.results)
-            .map(result => result[0].transcript)
-            .join(" ")
-            .trim();
-        if (transcript) {
-            const input = document.getElementById("assistant-input");
-            if (input) input.value = transcript;
-            sendChat(transcript);
-        }
-    };
-
-    recognition.onerror = () => {
-        if (voiceButton) voiceButton.classList.remove("listening");
-        addMessage("Voice input failed. Please try again or type your question.", "bot");
-    };
-
-    recognition.onend = () => {
-        if (voiceButton) voiceButton.classList.remove("listening");
-    };
-    recognition.start();
-}
+// Expose a global helper so other scripts can open the assistant.
+window.openAssistant = openAssistant;
+window.forceOpenAssistant = forceOpenAssistant;
 
 function setupQuickActionButtons() {
     document.querySelectorAll(".ai-quick-action-card").forEach((button) => {
         button.addEventListener("click", () => {
             const action = button.dataset.action || button.textContent.trim();
             if (!isAssistantOpen()) {
-                openAssistant();
+                openAssistant(undefined, true);
             }
             sendChat(action);
         });
@@ -1201,10 +1239,11 @@ function handleAssistantLeadFormSubmit(event) {
 }
 
 function closeAssistant() {
-    assistantDismissedUntil = Date.now() + POPUP_COOLDOWN_MS;
+    assistantDismissedUntil = Date.now() + DISMISS_COOLDOWN_MS;
     localStorage.setItem(DISMISSED_KEY, String(assistantDismissedUntil));
     document.getElementById("assistant-panel").classList.add("hidden");
     document.getElementById("assistant-launcher").classList.remove("hidden");
+    setLauncherNotification(false);
     clearPopupRetryTimer();
     clearPassiveHoverTimer();
     clearPassiveMovementTimer();
@@ -1214,7 +1253,7 @@ function closeAssistant() {
 }
 
 function setAssistantCooldown() {
-    assistantDismissedUntil = Date.now() + POPUP_COOLDOWN_MS;
+    assistantDismissedUntil = Date.now() + DISMISS_COOLDOWN_MS;
     localStorage.setItem(DISMISSED_KEY, String(assistantDismissedUntil));
 }
 
@@ -1224,7 +1263,24 @@ function isAssistantOpen() {
 }
 
 function canAutoOpenAssistant() {
-    return Date.now() >= assistantDismissedUntil && !isAssistantOpen();
+    // Auto-open disabled to respect user control. Assistant opens only on explicit user interaction.
+    return false;
+}
+
+function canShowAssistantPrompt() {
+    if (isAssistantOpen()) return false;
+    if (assistantDismissedUntil && Date.now() < assistantDismissedUntil) return false;
+    if (bubbleCooldownUntil && Date.now() < bubbleCooldownUntil) return false;
+    return true;
+}
+
+function dismissAssistantPrompt(duration = POPUP_COOLDOWN_MS) {
+    assistantDismissedUntil = Date.now() + duration;
+    try {
+        localStorage.setItem(DISMISSED_KEY, String(assistantDismissedUntil));
+    } catch (e) {
+        // Ignore storage failures.
+    }
 }
 
 function formatTimestamp(date) {
@@ -1274,7 +1330,21 @@ function addMessage(text, role) {
     
     messages.appendChild(bubble);
     scrollMessagesToBottom(messages);
+    if (role === "bot" && !isAssistantOpen()) {
+        setLauncherNotification(true);
+    }
     persistChat();
+}
+
+function setLauncherNotification(visible) {
+    const badge = document.getElementById("ai-unread-badge");
+    const tooltip = document.getElementById("ai-launcher-tooltip");
+    if (badge) {
+        badge.classList.toggle("hidden", !visible);
+    }
+    if (tooltip) {
+        tooltip.classList.toggle("visible", visible);
+    }
 }
 
 function showTyping() {
@@ -1316,10 +1386,13 @@ function loadChat() {
     if (stored) {
         try {
             const history = JSON.parse(stored);
+            const visibleHistory = Array.isArray(history)
+                ? history.filter((entry) => (entry.text || "").trim() !== "Voice input failed. Please try again or type your question.")
+                : [];
             const messages = document.getElementById("assistant-messages");
-            if (messages && Array.isArray(history)) {
+            if (messages) {
                 messages.innerHTML = "";
-                history.forEach((entry) => {
+                visibleHistory.forEach((entry) => {
                     const bubble = document.createElement("div");
                     bubble.className = `ai-message ${entry.role}`;
                     bubble.innerHTML = `
@@ -1330,6 +1403,9 @@ function loadChat() {
                     `;
                     messages.appendChild(bubble);
                 });
+                if (visibleHistory.length !== history.length) {
+                    localStorage.setItem(CHAT_KEY, JSON.stringify(visibleHistory));
+                }
                 messages.scrollTop = messages.scrollHeight;
             }
         } catch (e) {
@@ -1349,8 +1425,12 @@ async function handleChatSubmit(event) {
 }
 
 async function sendChat(text) {
-    openAssistant();
+    openAssistant(undefined, true);
     startAssistantResultView(text);
+    const contextualMessage = isAffirmativeReply(text) && lastAssistantProductTopic
+        ? getProductExplanationQuery(lastAssistantProductTopic)
+        : "";
+    const apiMessage = contextualMessage || text;
     if (isGreetingMessage(text)) {
         renderAssistantAnswer({ response: "Welcome to Next Gen Bank. How may I assist you today?\n\nIs there anything else I can help you with today?", sources: [] }, text);
         return;
@@ -1360,7 +1440,7 @@ async function sendChat(text) {
         const response = await apiFetch("/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ session_id: sessionId, message: text, page, language: "en" })
+            body: JSON.stringify({ session_id: sessionId, message: apiMessage, page, language: "en" })
         });
         const data = await response.json();
         hideTyping();
@@ -1371,7 +1451,7 @@ async function sendChat(text) {
     } catch (error) {
         hideTyping();
         console.warn("Chat API request failed", error);
-        const localAnswer = getLocalDemoResponse(text);
+        const localAnswer = getLocalDemoResponse(apiMessage);
         renderAssistantAnswer({
             response: localAnswer,
         }, text);
@@ -1404,7 +1484,6 @@ function renderAssistantAnswer(data, query) {
     if (!messages) return;
 
     const responseText = data.response || "I can help with that banking request.";
-    const followUps = buildFollowUpSuggestions(query);
     const ragListHtml = "";
 
     const answer = document.createElement("div");
@@ -1423,16 +1502,8 @@ function renderAssistantAnswer(data, query) {
 
     messages.appendChild(answer);
     
-    if (followUps.length) {
-        const chipRow = document.createElement("div");
-        chipRow.className = "assistant-followup-chips";
-        chipRow.innerHTML = followUps.map((item) => `<button type="button" class="suggestion-button">${escapeHtml(item)}</button>`).join("");
-        messages.appendChild(chipRow);
-        chipRow.querySelectorAll(".suggestion-button").forEach((button) => {
-            button.addEventListener("click", () => sendChat(button.textContent));
-        });
-    }
-
+    // Keep only chat messages - remove followup suggestions and product cards
+    
     scrollMessagesToBottom(messages);
 
     answer.querySelectorAll(".assistant-feedback-btn").forEach((button) => {
@@ -1709,9 +1780,13 @@ async function track(eventType, extra = {}) {
         const data = await response.json();
         console.debug("Tracking stored.", data);
         const trigger = data.trigger || data;
-        if (trigger?.should_engage && canAutoOpenAssistant()) {
-            openAssistant();
-            addMessage(trigger.message || "Need help with your banking journey?", "bot");
+        if (trigger?.should_engage) {
+            triggerAssistantEngagement(
+                "server_suggest",
+                trigger.message || "Need help with your banking journey?",
+                false,
+                { pageCategory: inferPageInterest() }
+            );
         }
     } catch (error) {
         console.debug("Tracking unavailable until FastAPI is running.", error);
@@ -1760,7 +1835,7 @@ function schedulePopupRetryAfterDismissal(exitIntent = false) {
     if (delay <= 0) return;
     popupRetryTimer = setTimeout(() => {
         popupRetryTimer = null;
-        if (!isAssistantOpen() && canAutoOpenAssistant()) {
+        if (!isAssistantOpen()) {
             requestPopup(exitIntent);
         }
     }, delay);
@@ -1828,7 +1903,7 @@ function resetIdleActivityTimer() {
 }
 
 function maybeOpenFromLocalActivity(eventType, payload = {}) {
-    if (!(canAutoOpenAssistant() || TEST_BYPASS_HOVER_POPUP) || isAssistantOpen()) return;
+    if (!(canShowAssistantPrompt() || TEST_BYPASS_HOVER_POPUP) || isAssistantOpen()) return;
 
     const metadata = payload.metadata || {};
     const reasons = {
@@ -1946,10 +2021,15 @@ function setupTracking() {
             clearTimeout(buttonHoverTimer);
             clearTimeout(buttonHoverPopupTimer);
             const popupMessage = getButtonHoverPopupMessage(control);
-            if (popupMessage && (canAutoOpenAssistant() || TEST_BYPASS_HOVER_POPUP) && !isAssistantOpen()) {
+            if (popupMessage && (canShowAssistantPrompt() || TEST_BYPASS_HOVER_POPUP) && !isAssistantOpen()) {
                 buttonHoverPopupTimer = setTimeout(() => {
-                    if ((canAutoOpenAssistant() || TEST_BYPASS_HOVER_POPUP) && !isAssistantOpen()) {
-                        forceOpenAssistant(popupMessage);
+                    if ((canShowAssistantPrompt() || TEST_BYPASS_HOVER_POPUP) && !isAssistantOpen()) {
+                        triggerAssistantEngagement(
+                            'button_hover_hesitation',
+                            popupMessage,
+                            false,
+                            { pageCategory: inferPageInterest() }
+                        );
                     }
                 }, BUTTON_HOVER_DELAY_MS);
             }
@@ -1969,6 +2049,24 @@ function setupTracking() {
 
     document.addEventListener("mousemove", (event) => {
         const now = Date.now();
+        const deltaY = lastMouseY - event.clientY;
+        const elapsed = Math.max(1, now - lastMouseMoveAt);
+        const upwardVelocity = deltaY / elapsed;
+        lastMouseY = event.clientY;
+        lastMouseMoveAt = now;
+
+        if (
+            event.clientY <= EXIT_TOP_ZONE_PX
+            && deltaY > 24
+            && upwardVelocity >= EXIT_UPWARD_VELOCITY_THRESHOLD
+            && !isAssistantOpen()
+            && canShowAssistantPrompt()
+            && canTriggerType('exit_intent')
+        ) {
+            markTriggered('exit_intent');
+            triggerAssistantEngagement('exit_intent', 'Before you go, can I help you find the best banking option for your needs?', false, { pageCategory: inferPageInterest() });
+        }
+
         if (now - lastMouseMove < MOUSE_MOVE_THROTTLE_MS) return;
         lastMouseMove = now;
         resetIdlePopupTimer();
@@ -2005,7 +2103,7 @@ function setupTracking() {
     }, 10000);
 
     document.addEventListener("mouseleave", (event) => {
-        if (event.clientY < 0 && !isAssistantOpen() && canAutoOpenAssistant() && canTriggerType('exit_intent')) {
+        if (event.clientY < 0 && !isAssistantOpen() && canShowAssistantPrompt() && canTriggerType('exit_intent')) {
             markTriggered('exit_intent');
             track("exit_intent", { metadata: { exit_intent: true } });
             triggerAssistantEngagement("exit_intent", null, false, { pageCategory: inferPageInterest() });
@@ -2065,10 +2163,6 @@ async function requestPopup(exitIntent) {
     };
 
     if (!API_BASE) {
-        if (!canAutoOpenAssistant()) {
-            schedulePopupRetryAfterDismissal(exitIntent);
-            return;
-        }
         maybeOpenFromLocalActivity("popup_timer", {
             time_spent: payload.time_spent,
             scroll_depth: payload.scroll_depth,
@@ -2081,16 +2175,6 @@ async function requestPopup(exitIntent) {
         return;
     }
 
-    if (!canAutoOpenAssistant()) {
-        schedulePopupRetryAfterDismissal(exitIntent);
-        return;
-    }
-
-    if (!canAutoOpenAssistant()) {
-        schedulePopupRetryAfterDismissal(exitIntent);
-        return;
-    }
-
     try {
         const response = await apiFetch("/api/popup-trigger", {
             method: "POST",
@@ -2098,22 +2182,20 @@ async function requestPopup(exitIntent) {
             body: JSON.stringify(payload)
         });
         const data = await response.json();
-        if (data.should_engage && canAutoOpenAssistant()) {
+        if (data.should_engage) {
             triggerAssistantEngagement("popup_timer", data.message || null, false, { pageCategory: inferPageInterest() });
         }
     } catch (error) {
         console.debug("Popup trigger unavailable until backend is running.", error);
-        if (canAutoOpenAssistant()) {
-            maybeOpenFromLocalActivity("popup_timer", {
-                time_spent: payload.time_spent,
-                scroll_depth: payload.scroll_depth,
-                form_abandoned: payload.form_abandoned,
-                metadata: {
-                    exit_intent: payload.exit_intent,
-                    repeated_page_visits: payload.repeated_page_visits
-                }
-            });
-        }
+        maybeOpenFromLocalActivity("popup_timer", {
+            time_spent: payload.time_spent,
+            scroll_depth: payload.scroll_depth,
+            form_abandoned: payload.form_abandoned,
+            metadata: {
+                exit_intent: payload.exit_intent,
+                repeated_page_visits: payload.repeated_page_visits
+            }
+        });
     }
 }
 

@@ -1,0 +1,235 @@
+/**
+ * AI Bubble Styles
+ * Floating assistant button with animations
+ */
+
+.ai-bubble-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 9998;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .ai-bubble-button {
+    width: 56px;
+    height: 56px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* Hover State */
+.ai-bubble-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.5);
+}
+
+/* Active State */
+.ai-bubble-button:active {
+  transform: scale(0.95);
+}
+
+/* Open State */
+.ai-bubble-button.open {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.ai-bubble-button.open:hover {
+  box-shadow: 0 12px 32px rgba(239, 68, 68, 0.5);
+}
+
+/* Pulse Animation */
+.ai-bubble-button.pulse {
+  animation: bubblePulse 1s ease-out;
+}
+
+@keyframes bubblePulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Bubble Content */
+.bubble-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.bubble-icon {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2.5;
+}
+
+/* Notification Badge */
+.notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #ff6b6b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.badge-text {
+  line-height: 1;
+}
+
+/* Animated Rings */
+.bubble-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(99, 102, 241, 0.3);
+  animation: ringPulse 2s ease-out infinite;
+}
+
+.ring-1 {
+  width: 80px;
+  height: 80px;
+  animation-delay: 0s;
+}
+
+.ring-2 {
+  width: 110px;
+  height: 110px;
+  animation-delay: 0.5s;
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Tooltip */
+.bubble-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  background: rgba(30, 41, 59, 0.95);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: -1;
+}
+
+.ai-bubble-button:hover .bubble-tooltip {
+  opacity: 1;
+}
+
+/* Tooltip Arrow */
+.bubble-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 8px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid rgba(30, 41, 59, 0.95);
+}
+
+/* Accessibility */
+.ai-bubble-button:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.5);
+  outline-offset: 2px;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .ai-bubble-button {
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.6);
+  }
+
+  .ai-bubble-button:hover {
+    box-shadow: 0 12px 32px rgba(99, 102, 241, 0.8);
+  }
+
+  .bubble-tooltip {
+    background: rgba(15, 23, 42, 0.98);
+  }
+
+  .bubble-tooltip::after {
+    border-top-color: rgba(15, 23, 42, 0.98);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ai-bubble-button {
+    transition: none;
+  }
+
+  .ai-bubble-button.pulse {
+    animation: none;
+  }
+
+  .notification-badge {
+    animation: none;
+  }
+
+  .bubble-ring {
+    animation: none;
+  }
+
+  .bubble-tooltip {
+    transition: none;
+  }
+}

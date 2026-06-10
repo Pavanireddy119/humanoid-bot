@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open an Account | NexGen Bank</title>
+    <meta name="description" content="Compare NexGen savings, current, and premium accounts with contextual AI guidance.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern-ai-assistant.css">
+</head>
+
+<body data-page="accounts">
+    <header class="site-header">
+        <a class="brand" href="index.html"><span>NB</span>NexGen Bank</a>
+        <nav class="site-nav">
+            <a href="index.html">Home</a>
+            <a href="accounts.html" class="active">Accounts</a>
+            <a href="loans.html">Loans</a>
+            <a href="cards.html">Credit Cards</a>
+            <a href="investments.html">Investments</a>
+        </nav>
+        <button type="button" class="small-action" data-track="account-apply-header">Open Account</button>
+    </header>
+
+    <main>
+        <section class="hero" data-magic-context="account-opening">
+            <div class="hero-copy">
+                <p class="eyebrow">AI-guided account opening</p>
+                <h1>Find the account that fits your life.</h1>
+                <p>Compare everyday, business, and premium banking with clear KYC guidance and contextual assistance.</p>
+                <div class="hero-actions">
+                    <button type="button" class="primary-action" data-track="account-comparison">Compare Accounts</button>
+                    <button type="button" class="secondary-action" data-open-chat="Help me choose and open a bank account.">Ask ADYA</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-table" data-product-section data-magic-context="account-products">
+            <h2>Account options</h2>
+            <div class="table-grid">
+                <div class="product-card">
+                    <strong>Savings Account</strong>
+                    <span>Interest earnings, digital payments, debit card access, alerts, and everyday personal banking.</span>
+                </div>
+                <div class="product-card">
+                    <strong>Current Account</strong>
+                    <span>Frequent business transactions, collections, payments, and cash-flow management tools.</span>
+                </div>
+                <div class="product-card">
+                    <strong>Premium Account</strong>
+                    <span>Enhanced transaction limits, preferential service, lifestyle benefits, and relationship support.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section" data-magic-context="kyc">
+            <div>
+                <p class="eyebrow">Simple digital KYC</p>
+                <h2>Prepare your documents</h2>
+                <p>Keep your PAN, identity proof, address proof, recent photograph, and mobile number ready for verification.</p>
+            </div>
+            <form class="lead-form" data-form-id="account-opening">
+                <input name="name" placeholder="Full name" required>
+                <input name="phone" placeholder="Mobile number" required>
+                <select name="account_type" required>
+                    <option value="">Account type</option>
+                    <option>Savings Account</option>
+                    <option>Current Account</option>
+                    <option>Premium Account</option>
+                </select>
+                <button type="submit" class="primary-action" data-track="account-form-submit">Start Application</button>
+            </form>
+        </section>
+
+        <section class="faq-section" data-magic-context="account-faq">
+            <h2>Account opening FAQ</h2>
+            <div class="faq-item">
+                <button class="faq-question" type="button">Which KYC documents are accepted?</button>
+                <div class="faq-answer" hidden><p>Common documents include PAN, Aadhaar, passport, driving licence, or voter ID, subject to bank verification.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button">Which account is right for a business?</button>
+                <div class="faq-answer" hidden><p>A current account is generally designed for frequent business receipts, payments, and higher transaction volumes.</p></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="assistant-root"></div>
+    <script src="behavior-tracking.js"></script>
+    <script src="intent-prediction.js"></script>
+    <script src="magic-pointer-trigger.js"></script>
+    <script src="magic-pointer-system.js"></script>
+    <script src="script.js"></script>
+    <script src="modern-ai-assistant.js"></script>
+    <script>
+        document.querySelectorAll('.faq-question').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const answer = this.nextElementSibling;
+                answer.hidden = !answer.hidden;
+            });
+        });
+    </script>
+</body>
+
+</html>

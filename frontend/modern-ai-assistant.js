@@ -35,7 +35,6 @@
     function setupSearchWidget() {
         const searchInput = document.querySelector('.ai-search-input');
         const sendBtn = document.querySelector('.ai-search-send-btn');
-        const voiceBtn = document.querySelector('.ai-search-icon-btn');
         
         if (searchInput) {
             // Focus effect
@@ -75,51 +74,6 @@
             });
         }
         
-        if (voiceBtn) {
-            voiceBtn.addEventListener('click', () => {
-                initiateVoiceSearch();
-            });
-        }
-    }
-
-    /**
-     * Voice search functionality
-     */
-    function initiateVoiceSearch() {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        
-        if (!SpeechRecognition) {
-            alert("Voice input is not supported in your browser.");
-            return;
-        }
-        
-        const recognition = new SpeechRecognition();
-        recognition.continuous = false;
-        recognition.interimResults = true;
-        recognition.lang = 'en-US';
-        
-        const searchInput = document.querySelector('.ai-search-input');
-        const voiceBtn = document.querySelector('.ai-search-icon-btn');
-        
-        voiceBtn?.classList.add('listening');
-        
-        recognition.onresult = (event) => {
-            let transcript = '';
-            for (let i = event.resultIndex; i < event.results.length; i++) {
-                transcript += event.results[i][0].transcript;
-            }
-            if (searchInput) searchInput.value = transcript;
-        };
-        
-        recognition.onerror = (event) => {
-            console.error("Voice error:", event.error);
-        };
-        
-        recognition.onend = () => {
-            voiceBtn?.classList.remove('listening');
-        };
-        
-        recognition.start();
     }
 
     /**
@@ -143,17 +97,17 @@
     const style = document.createElement("style");
     style.textContent = `
         /* Enhanced launcher styling */
-        .ai-launcher.modern-launcher {
+        #assistant-launcher.modern-launcher {
             transition: all 0.3s ease;
         }
         
-        .ai-launcher.modern-launcher:hover {
+        #assistant-launcher.modern-launcher:hover {
             transform: translateY(-3px) scale(1.02);
         }
         
         /* Enhanced panel styling */
-        .ai-chat-panel.modern-panel {
-            border-radius: 20px;
+        #assistant-panel.modern-panel {
+            border-radius: 24px;
             overflow: hidden;
         }
         
@@ -177,8 +131,8 @@
         }
         
         /* Smooth transitions for all interactive elements */
-        .ai-launcher,
-        .ai-chat-panel,
+        #assistant-launcher,
+        #assistant-panel,
         .ai-suggestion-chip,
         .ai-quick-action-card,
         .ai-send-btn {

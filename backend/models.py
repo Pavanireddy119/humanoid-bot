@@ -46,6 +46,35 @@ class PopupRequest(BaseModel):
     recent_events: List[Dict[str, Any]] = Field(default_factory=list)
 
 
+class PageUnderstandingRequest(BaseModel):
+    session_id: str
+    page: str
+    page_title: Optional[str] = None
+    page_text: str = ""
+    url: Optional[str] = None
+    navigation_path: List[str] = Field(default_factory=list)
+
+
+class ContextRequest(BaseModel):
+    session_id: str
+    currentPage: str = "home"
+    hoveredElement: Optional[str] = None
+    selectedProduct: Optional[str] = None
+    timeSpent: float = 0
+    scrollDepth: float = 0
+    userIntent: Optional[str] = None
+    navigationPath: List[str] = Field(default_factory=list)
+    recentContent: List[str] = Field(default_factory=list)
+
+
+class PageSummaryRequest(BaseModel):
+    session_id: str
+    page: str
+    page_title: Optional[str] = None
+    page_text: str = ""
+    navigation_path: List[str] = Field(default_factory=list)
+
+
 class RecommendationRequest(BaseModel):
     session_id: str
     intent: Optional[str] = None

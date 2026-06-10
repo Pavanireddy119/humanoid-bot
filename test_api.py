@@ -55,12 +55,12 @@ def test_chat():
     
     try:
         payload = {
-            "user_id": TEST_USER_ID,
+            "session_id": TEST_USER_ID,
             "message": "I need investment options"
         }
         
         response = requests.post(
-            f"{BASE_URL}/chat",
+            f"{BASE_URL}/api/chat",
             json=payload,
             headers={"Content-Type": "application/json"}
         )
@@ -85,13 +85,17 @@ def test_behavior_tracking():
     try:
         # Test scroll tracking
         payload = {
-            "user_id": TEST_USER_ID,
+            "session_id": TEST_USER_ID,
+            "page": "home",
             "event_type": "scroll",
-            "data": {"scroll_depth": 45.5}
+            "element": "home_page",
+            "scroll_depth": 45.5,
+            "time_spent": 15,
+            "metadata": {"source": "test_script"}
         }
         
         response = requests.post(
-            f"{BASE_URL}/track-behavior",
+            f"{BASE_URL}/api/track",
             json=payload,
             headers={"Content-Type": "application/json"}
         )
@@ -113,14 +117,27 @@ def test_inactivity_check():
     print_header("Testing Inactivity Check")
     
     try:
+        payload = {
+            "session_id": TEST_USER_ID,
+            "page": "home",
+            "page_category": "home",
+            "time_spent": 0,
+            "scroll_depth": 0,
+            "repeated_page_visits": 1,
+            "form_abandoned": False,
+            "exit_intent": False,
+            "recent_events": []
+        }
         response = requests.post(
-            f"{BASE_URL}/check-inactivity?user_id={TEST_USER_ID}"
+            f"{BASE_URL}/api/popup-trigger",
+            json=payload,
+            headers={"Content-Type": "application/json"}
         )
         
         if response.status_code == 200:
             data = response.json()
             print_success("Inactivity check completed")
-            print(f"Should Engage: {data.get('status')}")
+            print(f"Response: {json.dumps(data, indent=2)}")
             return True
         else:
             print_error(f"Failed: {response.status_code}")
@@ -136,15 +153,15 @@ def test_lead_capture():
     
     try:
         payload = {
-            "email": "test@example.com",
+            "session_id": TEST_USER_ID,
             "name": "Test User",
+            "email": "test@example.com",
             "phone": "+91 98765 43210",
-            "interest": "Investment Plans",
-            "message": "Interested in high yield investments"
+            "interested_product": "Investment Plans"
         }
         
         response = requests.post(
-            f"{BASE_URL}/save-lead",
+            f"{BASE_URL}/api/leads",
             json=payload,
             headers={"Content-Type": "application/json"}
         )
@@ -162,17 +179,17 @@ def test_lead_capture():
         return False
 
 
-def test_get_leads():
-    """Test getting all leads"""
-    print_header("Testing Get Leads")
+def test_admin_analytics():
+    """Test admin analytics"""
+    print_header("Testing Admin Analytics")
     
     try:
-        response = requests.get(f"{BASE_URL}/leads")
+        response = requests.get(f"{BASE_URL}/api/admin/analytics")
         
         if response.status_code == 200:
             data = response.json()
-            print_success("Retrieved leads")
-            print(f"Total Leads: {data.get('total_leads')}")
+            print_success("Admin analytics retrieved")
+            print(f"Events Returned: {len(data.get('events', []))}")
             return True
         else:
             print_error(f"Failed: {response.status_code}")
@@ -187,8 +204,15 @@ def test_recommendations():
     print_header("Testing Recommendations")
     
     try:
+        payload = {
+            "session_id": TEST_USER_ID,
+            "intent": "investment",
+            "page": "investments"
+        }
         response = requests.post(
-            f"{BASE_URL}/recommendations?user_id={TEST_USER_ID}&query=I need an investment plan"
+            f"{BASE_URL}/api/recommendations",
+            json=payload,
+            headers={"Content-Type": "application/json"}
         )
         
         if response.status_code == 200:
@@ -205,17 +229,17 @@ def test_recommendations():
         return False
 
 
-def test_session():
-    """Test session summary"""
-    print_header("Testing Session Summary")
+def test_session_history():
+    """Test session chat history"""
+    print_header("Testing Session Chat History")
     
     try:
-        response = requests.get(f"{BASE_URL}/session/{TEST_USER_ID}")
+        response = requests.get(f"{BASE_URL}/api/chats/{TEST_USER_ID}")
         
         if response.status_code == 200:
             data = response.json()
-            print_success("Session summary retrieved")
-            print(f"User ID: {data.get('user_id')}")
+            print_success("Session chat history retrieved")
+            print(f"Total Messages: {len(data)}")
             return True
         else:
             print_error(f"Failed: {response.status_code}")
@@ -226,19 +250,16 @@ def test_session():
 
 
 def test_statistics():
-    """Test admin statistics"""
+    """Test admin chat summary"""
     print_header("Testing Admin Statistics")
     
     try:
-        response = requests.get(f"{BASE_URL}/admin/statistics")
+        response = requests.get(f"{BASE_URL}/api/admin/chats")
         
         if response.status_code == 200:
             data = response.json()
-            print_success("Statistics retrieved")
-            print(f"Total Conversations: {data.get('total_conversations')}")
-            print(f"Total Leads: {data.get('total_leads')}")
-            print(f"Total Users: {data.get('total_users')}")
-            print(f"Active Sessions: {data.get('active_sessions')}")
+            print_success("Admin chats retrieved")
+            print(f"Total Records: {len(data)}")
             return True
         else:
             print_error(f"Failed: {response.status_code}")
@@ -253,12 +274,12 @@ def test_chat_history():
     print_header("Testing Chat History")
     
     try:
-        response = requests.get(f"{BASE_URL}/chat/history/{TEST_USER_ID}")
+        response = requests.get(f"{BASE_URL}/api/chats/{TEST_USER_ID}")
         
         if response.status_code == 200:
             data = response.json()
             print_success("Chat history retrieved")
-            print(f"Total Messages: {data.get('total_messages')}")
+            print(f"Total Messages: {len(data.get('messages', []))}")
             return True
         else:
             print_error(f"Failed: {response.status_code}")
@@ -279,9 +300,9 @@ def run_all_tests():
         ("Behavior Tracking", test_behavior_tracking),
         ("Inactivity Check", test_inactivity_check),
         ("Lead Capture", test_lead_capture),
-        ("Get Leads", test_get_leads),
+        ("Admin Analytics", test_admin_analytics),
         ("Recommendations", test_recommendations),
-        ("Session", test_session),
+        ("Session History", test_session_history),
         ("Statistics", test_statistics),
         ("Chat History", test_chat_history),
     ]

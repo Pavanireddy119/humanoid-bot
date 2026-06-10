@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Pointer React Integration Example</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .code-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .code-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .code-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: #333;
+        }
+
+        .step-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .step-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .step-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card h4 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .file-tree {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .file-tree .folder { color: #667eea; font-weight: bold; }
+        .file-tree .file { color: #666; }
+        .file-tree .component { color: #764ba2; }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🚀 Magic Pointer React Integration</h1>
+            <p>Complete guide for integrating the Magic Pointer AI Banking Assistant into your React application.</p>
+        </div>
+
+        <!-- Installation Section -->
+        <div class="code-section">
+            <h2>📦 Step 1: File Structure</h2>
+            <p>Copy the following files to your project:</p>
+            <div class="file-tree">
+                frontend/<br>
+                &nbsp;&nbsp;├── <span class="folder">components</span>/<br>
+                &nbsp;&nbsp;│   ├── <span class="component">AIBubble.jsx</span><br>
+                &nbsp;&nbsp;│   ├── <span class="component">BehaviorTracker.jsx</span><br>
+                &nbsp;&nbsp;│   ├── <span class="component">ChatWindow.jsx</span><br>
+                &nbsp;&nbsp;│   ├── <span class="component">MagicPointerProvider.jsx</span><br>
+                &nbsp;&nbsp;│   └── <span class="component">SuggestionCard.jsx</span><br>
+                &nbsp;&nbsp;├── <span class="folder">styles</span>/<br>
+                &nbsp;&nbsp;│   ├── <span class="file">ai-bubble.css</span><br>
+                &nbsp;&nbsp;│   ├── <span class="file">chat-window.css</span><br>
+                &nbsp;&nbsp;│   ├── <span class="file">magic-pointer.css</span><br>
+                &nbsp;&nbsp;│   └── <span class="file">magic-pointer-suggestions.css</span><br>
+                &nbsp;&nbsp;├── <span class="file">App.jsx</span><br>
+                &nbsp;&nbsp;└── <span class="file">index.js</span>
+            </div>
+        </div>
+
+        <!-- Backend Setup -->
+        <div class="code-section">
+            <h2>⚙️ Step 2: Backend Setup</h2>
+            
+            <h3>Install Dependencies</h3>
+            <div class="code-block"><code>pip install pydantic-settings python-dotenv
+pip install -r backend/requirements.txt</code></div>
+
+            <h3>Update requirements.txt</h3>
+            <div class="code-block"><code>fastapi==0.104.1
+uvicorn[standard]==0.24.0
+sqlalchemy==2.0.23
+pydantic==2.4.2
+python-dotenv==1.0.0
+openai>=1.0.0
+langgraph>=0.0.40
+chromadb>=0.4.24
+pypdf>=4.0.0
+python-docx>=1.1.0
+aiosqlite==0.19.0
+requests==2.31.0
+websockets==12.0
+pydantic-settings==2.0.0</code></div>
+
+            <h3>Initialize Database</h3>
+            <div class="code-block"><code>python -c "from backend.magic_pointer_database import init_db; init_db()"</code></div>
+        </div>
+
+        <!-- App.jsx Setup -->
+        <div class="code-section">
+            <h2>⚛️ Step 3: Update App.jsx</h2>
+            
+            <div class="code-block"><code>import React from 'react';
+import { MagicPointerProvider } from './components/MagicPointerProvider';
+import './styles/magic-pointer.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+// Import your pages
+import Home from './pages/Home';
+import Loans from './pages/Loans';
+import Cards from './pages/Cards';
+import Investments from './pages/Investments';
+
+function App() {
+  return (
+    &lt;Router&gt;
+      &lt;MagicPointerProvider apiBaseUrl="http://localhost:8000"&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+          &lt;Route path="/loans" element={&lt;Loans /&gt;} /&gt;
+          &lt;Route path="/cards" element={&lt;Cards /&gt;} /&gt;
+          &lt;Route path="/investments" element={&lt;Investments /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/MagicPointerProvider&gt;
+    &lt;/Router&gt;
+  );
+}
+
+export default App;</code></div>
+        </div>
+
+        <!-- Page Setup -->
+        <div class="code-section">
+            <h2>📄 Step 4: Mark Your Pages</h2>
+            
+            <h3>Add data-page attribute to page containers</h3>
+            <div class="code-block"><code>// pages/Loans.jsx
+export function Loans() {
+  return (
+    &lt;div data-page="loans"&gt;
+      &lt;h1&gt;Loans&lt;/h1&gt;
+      
+      &lt;button data-product="home_loan"&gt;
+        Home Loans
+      &lt;/button&gt;
+      
+      &lt;button data-product="personal_loan"&gt;
+        Personal Loans
+      &lt;/button&gt;
+      
+      &lt;button data-product="auto_loan"&gt;
+        Auto Loans
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></div>
+
+            <h3>Supported page values:</h3>
+            <ul class="step-list">
+                <li><strong>home</strong> - Home page</li>
+                <li><strong>loans</strong> - Loans section</li>
+                <li><strong>cards</strong> - Credit cards section</li>
+                <li><strong>investments</strong> - Investments section</li>
+                <li><strong>support</strong> - Support/help section</li>
+            </ul>
+
+            <h3>Supported product values:</h3>
+            <ul class="step-list">
+                <li>home_loan, personal_loan, auto_loan</li>
+                <li>credit_card</li>
+                <li>savings_account, checking_account</li>
+                <li>investment_product</li>
+            </ul>
+        </div>
+
+        <!-- Backend main.py -->
+        <div class="code-section">
+            <h2>🔧 Step 5: Update Backend main.py</h2>
+            
+            <h3>Add these imports at the top:</h3>
+            <div class="code-block"><code>from backend.magic_pointer_routes import router as magic_pointer_router
+from backend.magic_pointer_database import init_db as init_magic_db
+from backend.behavior_tracker import BehaviorTracker
+from backend.magic_pointer_engine import MagicPointerEngine</code></div>
+
+            <h3>After creating the FastAPI app, add:</h3>
+            <div class="code-block"><code># Initialize Magic Pointer database
+init_magic_db()
+
+# Include Magic Pointer routes
+app.include_router(magic_pointer_router)</code></div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="code-section">
+            <h2>✨ Magic Pointer Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>🎯 Smart Suggestions</h4>
+                    <p>Contextual suggestions appear automatically based on user behavior, with high confidence scores.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💬 RAG Chatbot</h4>
+                    <p>Ask questions about banking products and get answers from your knowledge base with source attribution.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 Behavior Tracking</h4>
+                    <p>Automatically tracks page visits, scroll depth, button clicks, and time spent on pages.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🎨 Modern UI</h4>
+                    <p>Glassmorphism design with smooth animations and responsive layouts for all devices.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔍 Personalization</h4>
+                    <p>Learns user preferences and generates personalized product recommendations.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📈 Analytics</h4>
+                    <p>Track suggestion performance, engagement metrics, and user conversion rates.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Running the App -->
+        <div class="code-section">
+            <h2>🚀 Running the Application</h2>
+            
+            <h3>Terminal 1: Start Backend Server</h3>
+            <div class="code-block"><code>cd backend
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000</code></div>
+
+            <h3>Terminal 2: Start Frontend (if using npm)</h3>
+            <div class="code-block"><code>cd frontend
+npm start
+# App runs at http://localhost:3000</code></div>
+
+            <h3>Access the App</h3>
+            <ul class="step-list">
+                <li>Frontend: http://localhost:3000 (if using npm)</li>
+                <li>Or: http://localhost:8000 (if serving from FastAPI)</li>
+                <li>Backend API: http://localhost:8000/api</li>
+                <li>API Docs: http://localhost:8000/docs</li>
+            </ul>
+        </div>
+
+        <!-- Testing -->
+        <div class="code-section">
+            <h2>✅ Testing the Integration</h2>
+            
+            <ol class="step-list">
+                <li><strong>Navigate to Loans page</strong> - Stay for 15+ seconds</li>
+                <li><strong>Expect suggestion</strong> - "Need Help with Loans?" card should appear</li>
+                <li><strong>Click suggestion action</strong> - Opens relevant help or chat</li>
+                <li><strong>Test chat</strong> - Click AI bubble to open chat window</li>
+                <li><strong>Ask a question</strong> - Try "What documents do I need?"</li>
+                <li><strong>Verify sources</strong> - Check that responses show source documents</li>
+                <li><strong>Test mobile</strong> - Resize browser and verify responsive design</li>
+            </ol>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div class="code-section">
+            <h2>🔧 Troubleshooting</h2>
+            
+            <h3>Suggestions not appearing?</h3>
+            <div class="code-block"><code>1. Check browser console for errors
+2. Verify /api/track-activity endpoint returns 200
+3. Ensure session ID is being created (check localStorage)
+4. Check server logs for exception
+5. Try opening browser DevTools > Application > localStorage</code></div>
+
+            <h3>Chat not working?</h3>
+            <div class="code-block"><code>1. Verify backend is running on port 8000
+2. Check /api/chat endpoint (use Postman)
+3. Verify ChromaDB is initialized
+4. Check OpenAI API key is set
+5. Look for CORS errors in browser console</code></div>
+
+            <h3>Styling issues?</h3>
+            <div class="code-block"><code>1. Verify CSS files are imported in index
+2. Check for conflicting CSS from other libraries
+3. Clear browser cache (Ctrl+Shift+Delete)
+4. Check for z-index conflicts
+5. Verify CSS variables are supported (modern browsers)</code></div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="code-section">
+            <h2>📚 Next Steps</h2>
+            <ul class="step-list">
+                <li>Read the full <strong>MAGIC_POINTER_IMPLEMENTATION_GUIDE.md</strong></li>
+                <li>Review <strong>NEXGEN_MAGIC_POINTER_ARCHITECTURE.md</strong> for system design</li>
+                <li>Customize suggestion rules in <strong>backend/magic_pointer_engine.py</strong></li>
+                <li>Add banking documents to <strong>backend/documents/</strong></li>
+                <li>Configure OpenAI/OpenRouter API keys</li>
+                <li>Setup production environment variables</li>
+                <li>Configure database backups</li>
+                <li>Setup monitoring and analytics</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="code-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+            <h2>🎉 You're Ready!</h2>
+            <p>Your NexGen Bank is now powered by Magic Pointer AI Assistant!</p>
+            <a href="#" class="button" style="background: white; color: #667eea;">Get Started →</a>
+        </div>
+    </div>
+</body>
+</html>
